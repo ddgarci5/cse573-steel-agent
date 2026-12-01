@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "20261201T225238Z",
+  "git_hash": "481ca648861a848bb49f5abe9b6ecc54d9b87ee1",
+  "model": "gemma4-31b-it",
+  "repeats": 3,
+  "n_rows": 10,
+  "csv": "dylan_prompts.csv",
+  "csv_sha256": "e8174f477f50a3187f80b48cf8e372617800c3d8ec9c3231882320ceb10398ca",
+  "prompt_version": "extract-v2",
+  "prompt_sha256": "b4842f3556c3a2f3671e5aefc532aed291d14d330fe768c1d09354bde9641dd1",
+  "scorer_sha256": "c45e1c9383df1e6e79efa5b9260af238b7b86427680aceee113f56bd15424630",
+  "temperature": 0,
+  "seed": 573
+}

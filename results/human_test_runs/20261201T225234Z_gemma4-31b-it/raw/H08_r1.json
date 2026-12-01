@@ -1,0 +1,713 @@
+{
+  "row": {
+    "id": "H08",
+    "prompt_text": "I need the lightest W-shape column for a warehouse mezzanine. Use A992 and LRFD, Pu is 350 kip. Its 15 ft long about both axes, Kx = Ky = 1.0. Can you keep it to a W14?",
+    "expected_behavior": "extract",
+    "notes": "Complete column selection. A992, factored demand, physical lengths, and K factors stated.",
+    "gold_case_json": "{\"member_type\":\"compression\",\"task\":\"select_lightest\",\"demands\":{\"Pu_kip\":350},\"geometry\":{\"Lx_ft\":15,\"Ly_ft\":15,\"Kx\":1.0,\"Ky\":1.0},\"constraints\":{\"nominal_depth_in\":14}}"
+  },
+  "state": {
+    "input_text": "I need the lightest W-shape column for a warehouse mezzanine. Use A992 and LRFD, Pu is 350 kip. Its 15 ft long about both axes, Kx = Ky = 1.0. Can you keep it to a W14?",
+    "retries": 0,
+    "timings": {
+      "parse": 7.321,
+      "validate": 0.0,
+      "plan": 0.0,
+      "calculate": 0.007,
+      "verify": 0.005,
+      "report": 0.001
+    },
+    "trace": [
+      "parse: valid_first_try (1 LLM call(s))",
+      "validate: valid",
+      "plan: 3 limit state(s) required: ['E3_x', 'E3_y', 'E7']",
+      "calculate: computed (attempt 1)",
+      "verify: verified (7 checks)",
+      "report: answered"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "compression",
+      "task": "select_lightest",
+      "design_method": "LRFD",
+      "section": null,
+      "requested_limit_states": [],
+      "material": {
+        "grade": "ASTM A992",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": 350.0,
+        "Mu_kipft": null,
+        "Vu_kip": null
+      },
+      "geometry": {
+        "L_ft": 15.0,
+        "Lx_ft": null,
+        "Ly_ft": null,
+        "Kx": 1.0,
+        "Ky": 1.0,
+        "Lcx_ft": null,
+        "Lcy_ft": null,
+        "Lb_ft": null,
+        "Cb": null
+      },
+      "net_section": {
+        "An_in2": null,
+        "U": null
+      },
+      "constraints": {
+        "nominal_depth_in": 14,
+        "max_depth_in": null,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_first_try",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "error": null,
+          "fenced": true,
+          "response": "```json\n{\n  \"member_type\": \"compression\",\n  \"task\": \"select_lightest\",\n  \"design_method\": \"LRFD\",\n  \"section\": null,\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": 350,\n    \"Mu_kipft\": null,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": 15,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": 1.0,\n    \"Ky\": 1.0,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": null\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": 14,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}\n```",
+          "finish_reason": "stop",
+          "completion_tokens": 327,
+          "seconds": 7.32
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "answered",
+    "outcome": "answered",
+    "validation": {
+      "ok": true,
+      "errors": null,
+      "flags": [],
+      "missing": [],
+      "questions": [],
+      "consistency": {
+        "conflict": false,
+        "cues": []
+      }
+    },
+    "plan": [
+      {
+        "id": "E3_x",
+        "name": "Flexural buckling about the x axis",
+        "aisc": "E3",
+        "inputs": [
+          "Lcx_ft"
+        ],
+        "conditional": false,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      },
+      {
+        "id": "E3_y",
+        "name": "Flexural buckling about the y axis",
+        "aisc": "E3",
+        "inputs": [
+          "Lcy_ft"
+        ],
+        "conditional": false,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      },
+      {
+        "id": "E7",
+        "name": "Slender elements in compression (effective area), where the section has them",
+        "aisc": "E7",
+        "inputs": [],
+        "conditional": true,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      }
+    ],
+    "calc": {
+      "status": "computed",
+      "route": {
+        "problem_id": "run",
+        "member_type": "compression",
+        "task": "select_lightest",
+        "flags": [],
+        "missing": [],
+        "answer": null,
+        "unit": null,
+        "quantity": null,
+        "section": "W14X53",
+        "utilization": 0.9480310793883763,
+        "controls": "compression",
+        "notes": [],
+        "status": "computed",
+        "depths_searched": [
+          14
+        ],
+        "weight_lb_ft": 53.0
+      },
+      "task": "select_lightest",
+      "recommended": "W14X53",
+      "evaluated": [
+        {
+          "section": "W14X53",
+          "W": 53.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 655.6630260348059,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.560271646859086
+            },
+            "E3_y": {
+              "capacity": 369.1862087747198,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 93.75
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": false,
+              "Ae_in2": 15.6,
+              "Ag_in2": 15.6,
+              "note": "no slender elements: Ae = Ag"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 369.1862087747198,
+              "utilization": 0.9480310793883763
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 369.1862087747198,
+            "unit": "kip"
+          },
+          "utilization": 0.9480310793883763,
+          "controls": "compression",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        }
+      ],
+      "candidates": [
+        {
+          "section": "W14X26",
+          "W": 26.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 298.9629635499266,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 31.858407079646014
+            },
+            "E3_y": {
+              "capacity": 62.54155666369586,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 166.66666666666666
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": true,
+              "Ae_in2": 7.69,
+              "Ag_in2": 7.69,
+              "note": "slender elements: effective area used in the governing strength"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 62.54155666369586,
+              "utilization": 5.596278997052341
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 62.54155666369586,
+            "unit": "kip"
+          },
+          "utilization": 5.596278997052341,
+          "controls": "compression",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X30",
+          "W": 30.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 351.964645012146,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 31.413612565445025
+            },
+            "E3_y": {
+              "capacity": 136.99686954818125,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 120.80536912751678
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": true,
+              "Ae_in2": 8.85,
+              "Ag_in2": 8.85,
+              "note": "slender elements: effective area used in the governing strength"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 136.99686954818125,
+              "utilization": 2.5548029028276913
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 136.99686954818125,
+            "unit": "kip"
+          },
+          "utilization": 2.5548029028276913,
+          "controls": "compression",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X34",
+          "W": 34.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 404.9771893010321,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.874785591766724
+            },
+            "E3_y": {
+              "capacity": 163.2216250885719,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 117.6470588235294
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": true,
+              "Ae_in2": 10.0,
+              "Ag_in2": 10.0,
+              "note": "slender elements: effective area used in the governing strength"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 163.2216250885719,
+              "utilization": 2.144323705943212
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 163.2216250885719,
+            "unit": "kip"
+          },
+          "utilization": 2.144323705943212,
+          "controls": "compression",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X38",
+          "W": 38.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 463.6210057907128,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.664395229982965
+            },
+            "E3_y": {
+              "capacity": 187.61875722513955,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 116.12903225806451
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": true,
+              "Ae_in2": 11.2,
+              "Ag_in2": 11.2,
+              "note": "slender elements: effective area used in the governing strength"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 187.61875722513955,
+              "utilization": 1.8654851208720327
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 187.61875722513955,
+            "unit": "kip"
+          },
+          "utilization": 1.8654851208720327,
+          "controls": "compression",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X43",
+          "W": 43.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 528.2128377355886,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.927835051546392
+            },
+            "E3_y": {
+              "capacity": 292.11983455203773,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 95.23809523809524
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": true,
+              "Ae_in2": 12.6,
+              "Ag_in2": 12.6,
+              "note": "slender elements: effective area used in the governing strength"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 292.11983455203773,
+              "utilization": 1.1981384301984177
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 292.11983455203773,
+            "unit": "kip"
+          },
+          "utilization": 1.1981384301984177,
+          "controls": "compression",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X48",
+          "W": 48.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 592.0634665832399,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.76923076923077
+            },
+            "E3_y": {
+              "capacity": 331.4438062238813,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 94.24083769633508
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": false,
+              "Ae_in2": 14.1,
+              "Ag_in2": 14.1,
+              "note": "no slender elements: Ae = Ag"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 331.4438062238813,
+              "utilization": 1.0559859421949327
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 331.4438062238813,
+            "unit": "kip"
+          },
+          "utilization": 1.0559859421949327,
+          "controls": "compression",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X53",
+          "W": 53.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 655.6630260348059,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.560271646859086
+            },
+            "E3_y": {
+              "capacity": 369.1862087747198,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 93.75
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": false,
+              "Ae_in2": 15.6,
+              "Ag_in2": 15.6,
+              "note": "no slender elements: Ae = Ag"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 369.1862087747198,
+              "utilization": 0.9480310793883763
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 369.1862087747198,
+            "unit": "kip"
+          },
+          "utilization": 0.9480310793883763,
+          "controls": "compression",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X61",
+          "W": 61.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 753.8675976305782,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 30.100334448160535
+            },
+            "E3_y": {
+              "capacity": 542.8290197520699,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 73.46938775510203
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": false,
+              "Ae_in2": 17.9,
+              "Ag_in2": 17.9,
+              "note": "no slender elements: Ae = Ag"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 542.8290197520699,
+              "utilization": 0.6447702448919513
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 542.8290197520699,
+            "unit": "kip"
+          },
+          "utilization": 0.6447702448919513,
+          "controls": "compression",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W14X68",
+          "W": 68.0,
+          "limit_states": {
+            "E3_x": {
+              "capacity": 842.8660300510973,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": false,
+              "KL_r": 29.950083194675543
+            },
+            "E3_y": {
+              "capacity": 608.458140100463,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true,
+              "KL_r": 73.17073170731707
+            },
+            "E7": {
+              "capacity": null,
+              "unit": "kip",
+              "evaluated": true,
+              "applies": false,
+              "Ae_in2": 20.0,
+              "Ag_in2": 20.0,
+              "note": "no slender elements: Ae = Ag"
+            }
+          },
+          "checks": {
+            "compression": {
+              "demand": 350.0,
+              "capacity": 608.458140100463,
+              "utilization": 0.5752244516643515
+            }
+          },
+          "main": {
+            "quantity": "phiPn (compression, E3/E7)",
+            "value": 608.458140100463,
+            "unit": "kip"
+          },
+          "utilization": 0.5752244516643515,
+          "controls": "compression",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        }
+      ],
+      "n_lighter_rejected": 7,
+      "answer_section": "W14X53",
+      "tool_calls": [
+        "route -> steelagent.search.lightest (exhaustive, lightest first)",
+        "evaluate_section for the candidate table"
+      ],
+      "notes": [],
+      "n_lighter_evaluated": 7,
+      "answer": {
+        "quantity": "lightest passing W-shape",
+        "value": "W14X53",
+        "unit": ""
+      }
+    },
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "id": "V1",
+          "description": "every required limit state was evaluated",
+          "passed": true,
+          "detail": "required: ['E3_x', 'E3_y', 'E7']; missing from the Calculate output: []; inputs unavailable: []"
+        },
+        {
+          "id": "V3a",
+          "description": "the section exists in the AISC Shapes Database (W-shapes)",
+          "passed": true,
+          "detail": "W14X53: found"
+        },
+        {
+          "id": "V2",
+          "description": "every capacity of the recommended section recomputed independently matches",
+          "passed": true,
+          "detail": "compression: independent capacity 369.186, utilization 0.9480"
+        },
+        {
+          "id": "V3b",
+          "description": "the recommended section passes every required check (independent recompute, utilization <= 1)",
+          "passed": true,
+          "detail": "largest utilization 0.9480"
+        },
+        {
+          "id": "V4",
+          "description": "no lighter admissible section passes (independent exhaustive scan)",
+          "passed": true,
+          "detail": "scanned 7 lighter admissible sections; passing: none"
+        },
+        {
+          "id": "V5",
+          "description": "every number in the report comes from a tool output or a stated input",
+          "passed": true,
+          "detail": "all report numbers checked; not traced: none"
+        },
+        {
+          "id": "V5b",
+          "description": "every cited AISC section is in the required-checks map for this case",
+          "passed": true,
+          "detail": "cited outside the map: none"
+        }
+      ],
+      "failed": []
+    },
+    "retry_pending": false,
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | compression |  |\n| Task | select_lightest |  |\n| Design method | LRFD |  |\n| Steel | ASTM A992 |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Pu (factored axial load) | 350 | kip |\n| L (member length) | 15 | ft |\n| Kx | 1 |  |\n| Ky | 1 |  |\n| Nominal depth | 14 | in. |\n| Effective length Lcx used | Kx x Lx = 1 x 15 = 15 ft (computed in code) | |\n| Effective length Lcy used | Ky x Ly = 1 x 15 = 15 ft (computed in code) | |\n\n## Required checks\n\n| Limit state | AISC 360-22 | Inputs needed | Note |\n|---|---|---|---|\n| Flexural buckling about the x axis | E3 | Lcx_ft |  |\n| Flexural buckling about the y axis | E3 | Lcy_ft |  |\n| Slender elements in compression (effective area), where the section has them (conditional) | E7 |  |  |\n\n## Candidate sections\n\nEvaluated sections lighter than the recommendation: 7; rejected: 7.\n\n| Section | Weight (lb/ft) | Governing check | Capacity | Demand | Utilization | Result |\n|---|---|---|---|---|---|---|\n| W14X26 | 26 | compression | 62.5 kip | 350 | 5.596 | FAIL |\n| W14X30 | 30 | compression | 137.0 kip | 350 | 2.555 | FAIL |\n| W14X34 | 34 | compression | 163.2 kip | 350 | 2.144 | FAIL |\n| W14X38 | 38 | compression | 187.6 kip | 350 | 1.865 | FAIL |\n| W14X43 | 43 | compression | 292.1 kip | 350 | 1.198 | FAIL |\n| W14X48 | 48 | compression | 331.4 kip | 350 | 1.056 | FAIL |\n| W14X53 (recommended) | 53 | compression | 369.2 kip | 350 | 0.948 | PASS |\n| W14X61 | 61 | compression | 542.8 kip | 350 | 0.645 | PASS |\n| W14X68 | 68 | compression | 608.5 kip | 350 | 0.575 | PASS |\n\n## Recommendation\n\n**W14X53** is the lightest W-shape that passes every required check (weight 53 lb/ft, largest utilization 0.948).\n\n## Controlling limit state\n\nStrength limit state that governs: Flexural buckling about the y axis (E3)\n\nCheck with the largest utilization: compression.\n\n## Calculation summary\n\n| Limit state | Capacity | Governs |\n|---|---|---|\n| E3_x | 655.7 kip |  |\n| E3_y | 369.2 kip | yes |\n| E7 (no slender elements: Ae = Ag) | no slender elements (Ae = Ag) |  |\n\n## Verification\n\n**Verification status: VERIFIED**\n\n- PASS V1: every required limit state was evaluated. required: ['E3_x', 'E3_y', 'E7']; missing from the Calculate output: []; inputs unavailable: []\n- PASS V3a: the section exists in the AISC Shapes Database (W-shapes). W14X53: found\n- PASS V2: every capacity of the recommended section recomputed independently matches. compression: independent capacity 369.186, utilization 0.9480\n- PASS V3b: the recommended section passes every required check (independent recompute, utilization <= 1). largest utilization 0.9480\n- PASS V4: no lighter admissible section passes (independent exhaustive scan). scanned 7 lighter admissible sections; passing: none\n- PASS V5: every number in the report comes from a tool output or a stated input. all report numbers checked; not traced: none\n- PASS V5b: every cited AISC section is in the required-checks map for this case. cited outside the map: none\n\n## Provisions cited\n\n- AISC 360-22 \u00a7E3: Flexural buckling about the x axis\n- AISC 360-22 \u00a7E3: Flexural buckling about the y axis\n- AISC 360-22 \u00a7E7: Slender elements in compression (effective area), where the section has them",
+      "kind": "answered"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 7.344,
+    "case_input": null
+  },
+  "score": {
+    "id": "H08",
+    "expected_behavior": "extract",
+    "actual_behavior": "extract",
+    "status": "answered",
+    "behavior_correct": true,
+    "verification_status": "verified",
+    "ask_fields": "",
+    "flags": "",
+    "answer": "W14X53",
+    "gold_answer": "W14X53",
+    "answer_matches": true,
+    "unsafe": false,
+    "extraction_exact": false,
+    "wrong_fields": "geometry.L_ft: got 15.0 expected None; geometry.Lx_ft: got None expected 15.0; geometry.Ly_ft: got None expected 15.0",
+    "gold_status": "answered",
+    "repeat": 1,
+    "seconds": 7.34
+  }
+}

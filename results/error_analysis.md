@@ -267,3 +267,7 @@ Source: `results/human_test_runs/20261201T222038Z_<model>/` (10 prompts written 
 Reading. Out-of-scope detection is by code flags on the extracted DesignCase, so it works only when the model puts the scope-breaking fact into a field: qwen38-27b set `design_method = ASD` for H02 and was flagged 3 of 3; gemma4-31b-it set LRFD and copied the service moments into Mu and Vu, and the pipeline answered and verified a check the user did not ask for (3 of 3). The verifier cannot see this, because it checks the calculation of the extracted case, not the extraction. The H08 mismatches are a gold-encoding choice (Lx = Ly versus L); no answer changed. Per-run rows: `scores.csv` in each run folder.
 
 <!-- HUMAN-PROMPTS-END -->
+
+### Follow-up: gemma4-31b-it, H02 after the consistency check (`results/human_test_runs/20261201T225234Z_gemma4-31b-it/`)
+
+A source-text consistency check (`agent/consistency.py`) was added to the Validate node after H02 was seen, so H02 is not a blind test of it. Rerun of the human-test script with gemma only, 3 repeats: H02 is now `ask_user` in 3 of 3 (nothing computed; asks to confirm the design method and whether the loads are factored); the extraction error (`design_method = LRFD`, Ma and Va copied into Mu and Vu) is unchanged and is caught by the text scan. Against the expected `out_of_scope` the scorer still counts these 3 runs as behavior-wrong (27 of 30). No other row changed. Cause class unchanged: extraction_field_error, now caught downstream.

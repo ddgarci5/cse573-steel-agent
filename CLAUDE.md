@@ -112,7 +112,8 @@ Public GitHub repository, `main` only (plus the tag `presentation-2026-11-16`); 
 - **Full-pipeline evaluation** (`results/pipeline_eval_20261201T212845Z/`, 13 problems x 3 repeats x 2 models, templated texts): 39 of 39 correct and verified for each model, 0 unsafe, 0 abstentions, 0 asks. Failure modes (retry, abstain, ask, flag) are exercised by unit tests with fault injection and by the demo presets, not by these 78 runs.
 - **Demo**: `.venv/Scripts/python.exe -m streamlit run app/streamlit_app.py`; Replay mode uses `results/demo_runs/`. **Error analysis**: `results/error_analysis.md`. **Human prompts**: `datasets/D_instructions/human_test/dylan_prompts.csv` (empty, for the student) scored by `eval/run_human_prompts.py`.
 - **Human prompts (2026-12-01 evening):** `dylan_prompts.csv` has 10 prompts by the student; qwen38-27b 30 of 30 behavior correct, gemma4-31b-it 27 of 30 (H02: ASD extracted as LRFD, 3 of 3); answers match the solver on gold 12 of 12 for both; combined-forces guard added after seeing the prompts (H01 not blind). Details: `results/human_test_runs/SUMMARY_20261201T222038Z.md`, `results/error_analysis.md`. Streamlit default model is now gemma4-31b-it.
-- Tests: 34 solver, 112 agent. Open: errata, human items, provision index (RAG), LoRA, E7 extra check, System B extras.
+- **Consistency check (2026-12-01):** `agent/consistency.py` scans the original text for ASD / service-level / unfactored cues; a conflict with an LRFD, factored case makes Validate ask instead of compute (added after H02, so H02 is not blind). H02 is now `ask_user` 3 of 3 with gemma; no other row changed.
+- Tests: 34 solver, 132 agent. Open: errata, human items, provision index (RAG), LoRA, E7 extra check, System B extras.
 
 ## 6. Data sets (keep their roles separate)
 
