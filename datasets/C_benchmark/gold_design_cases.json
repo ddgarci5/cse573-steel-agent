@@ -3,7 +3,7 @@
   "set": "gold_design_cases",
   "purpose": "gold DesignCase per Dataset C problem; extraction ground truth for System D step 1 (evaluation only, never training)",
   "generated_by": "eval/make_gold_design_cases.py",
-  "review_status": "pending Dylan's review",
+  "review_status": "reviewed by Dylan (student), 2026-12-01: all 13 cases confirmed correct",
   "n_cases": 13,
   "cases": [
     {

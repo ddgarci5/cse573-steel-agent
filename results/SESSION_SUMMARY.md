@@ -19,7 +19,7 @@
 - A bug found by testing and fixed: a KL/r > 200 warning made the report fail its own number trace (the limit was not a tool number), which abstained; fixed by adding the number to the Calculate output (test added). Another: the Streamlit answer form ran the pipeline inside `st.form`, which cannot hold a download button; fixed. Neither affected the 78 evaluation runs (no KL/r > 200 case among the 13).
 - After the pipeline evaluation started, `agent/report.py` (the heading text for the controlling limit state), `agent/calc.py` (one added numeric field for the KL/r warning) and the app were edited; the evaluation's `meta.json` therefore records pre-edit hashes for those files. The scored fields (status, answer, verification) are not touched by these edits, but this is a deviation from "frozen" and is stated here.
 - The audit flagged one 4-word limit-state name ("compression flange local buckling") that also occurs in AISC text; it is generic terminology and was added to the audit's reviewed allow-list (`eval/pre_push_audit.py`). The audit also lists, for review, the known occurrences of the student's first name in the gold JSON and the gold review sheet (open item from before).
-- Not done: gold-case review by the student (still pending; slice v2 gold equals v1 gold plus null fields), errata check, human-test items, RAG index, LoRA, E7 extra check, System B extras.
+- Gold-case review: **done by Dylan on 2026-12-01 (all 13 cases confirmed correct; no value changed)**; the gold JSON `review_status` and the review sheet say so. Not done: errata check, human-test items, RAG index, LoRA, E7 extra check, System B extras.
 
 **Commands**
 - Demo: `.venv/Scripts/python.exe -m streamlit run app/streamlit_app.py` (Replay mode in the sidebar if the network fails).
@@ -40,7 +40,7 @@
 - Not started: DesignCase v2, errata check, human-test items, human-split runner, templated Dataset D, RAG index, LangGraph agent, Streamlit demo, LoRA.
 
 **Open questions**
-1. Gold DesignCases: the student's hand-check of the 13 cases is pending.
+1. Gold DesignCases: reviewed by Dylan on 2026-12-01, all 13 correct (was pending).
 2. Errata: download the AISC May 2, 2025 errata document and compare it with Dataset C (both JSON files keep `errata_applied: false`). A reviewer mentioned a June 2, 2025 errata; the date is unconfirmed, so check which document exists.
 3. `human_test/source_inventory.md` (40 links, no problem text) still has to be reviewed. It contains a "starter prompt" that was deliberately not acted on; it must feed the existing intake kit and builder, not a new manifest. The builder needs a `source_type` for the online-source group (one-line change). The AISC Design Examples PDF is now local, so the 10-12 rewritten examples can start.
 4. `missing_fields` policy (the router asks the user when the declared or the computed list is non-empty): kept as fixed before the first run; changing it for v2 would be a new scoring version, reported separately.
