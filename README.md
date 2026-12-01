@@ -93,7 +93,7 @@ External pieces, none of which are in the repository:
 
 ## Local setup: files that are not in Git
 A fresh clone is missing the files below. Everything else (code, tests, every script, all results and raw model outputs, Dataset C and the gold cases) is tracked.
-After restoring, check the environment with `cd steelagent && python -m pytest` (34 tests, needs the Shapes Database) and `cd agent && python -m pytest` (111 tests).
+After restoring, check the environment with `cd steelagent && python -m pytest` (34 tests, needs the Shapes Database) and `cd agent && python -m pytest` (112 tests).
 
 | What | Where | Why it is not in Git | How to restore or regenerate |
 |---|---|---|---|

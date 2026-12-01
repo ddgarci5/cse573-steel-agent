@@ -1,0 +1,301 @@
+{
+  "row": {
+    "id": "H07",
+    "prompt_text": "Check yielding and rupture for a W8x21 tension member. Pu = 180 kips factored, An = 4.8 in^2, U = 0.90. Use A992 and LRFD. I need to know if it passes both checks.",
+    "expected_behavior": "extract",
+    "notes": "Complete tension check with both requested limit states and An/U supplied.",
+    "gold_case_json": "{\"member_type\":\"tension\",\"task\":\"check_given_section\",\"section\":\"W8X21\",\"requested_limit_states\":[\"tension_yield\",\"tension_rupture\"],\"demands\":{\"Pu_kip\":180},\"net_section\":{\"An_in2\":4.8,\"U\":0.9}}"
+  },
+  "state": {
+    "input_text": "Check yielding and rupture for a W8x21 tension member. Pu = 180 kips factored, An = 4.8 in^2, U = 0.90. Use A992 and LRFD. I need to know if it passes both checks.",
+    "retries": 0,
+    "timings": {
+      "parse": 9.461,
+      "validate": 0.0,
+      "plan": 0.0,
+      "calculate": 0.0,
+      "verify": 0.001,
+      "report": 0.001
+    },
+    "trace": [
+      "parse: valid_first_try (1 LLM call(s))",
+      "validate: valid",
+      "plan: 2 limit state(s) required: ['tension_yield', 'tension_rupture']",
+      "calculate: computed (attempt 1)",
+      "verify: verified (6 checks)",
+      "report: answered"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "tension",
+      "task": "check_given_section",
+      "design_method": "LRFD",
+      "section": "W8X21",
+      "requested_limit_states": [
+        "tension_yield",
+        "tension_rupture"
+      ],
+      "material": {
+        "grade": "ASTM A992",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": 180.0,
+        "Mu_kipft": null,
+        "Vu_kip": null
+      },
+      "geometry": {
+        "L_ft": null,
+        "Lx_ft": null,
+        "Ly_ft": null,
+        "Kx": null,
+        "Ky": null,
+        "Lcx_ft": null,
+        "Lcy_ft": null,
+        "Lb_ft": null,
+        "Cb": null
+      },
+      "net_section": {
+        "An_in2": 4.8,
+        "U": 0.9
+      },
+      "constraints": {
+        "nominal_depth_in": null,
+        "max_depth_in": null,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_first_try",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "error": null,
+          "fenced": true,
+          "response": "```json\n{\n  \"member_type\": \"tension\",\n  \"task\": \"check_given_section\",\n  \"design_method\": \"LRFD\",\n  \"section\": \"W8X21\",\n  \"requested_limit_states\": [\n    \"tension_yield\",\n    \"tension_rupture\"\n  ],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": 180,\n    \"Mu_kipft\": null,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": null,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": null,\n    \"Ky\": null,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": null\n  },\n  \"net_section\": {\n    \"An_in2\": 4.8,\n    \"U\": 0.9\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}\n```",
+          "finish_reason": "stop",
+          "completion_tokens": 347,
+          "seconds": 9.46
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "answered",
+    "outcome": "answered",
+    "validation": {
+      "ok": true,
+      "errors": null,
+      "flags": [],
+      "missing": [],
+      "questions": []
+    },
+    "plan": [
+      {
+        "id": "tension_yield",
+        "name": "Tensile yielding on the gross section",
+        "aisc": "D2(a)",
+        "inputs": [
+          "section"
+        ],
+        "conditional": false,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      },
+      {
+        "id": "tension_rupture",
+        "name": "Tensile rupture on the effective net area",
+        "aisc": "D2(b), D3",
+        "inputs": [
+          "section",
+          "An_in2",
+          "U"
+        ],
+        "conditional": false,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      }
+    ],
+    "calc": {
+      "status": "computed",
+      "route": {
+        "problem_id": "run",
+        "member_type": "tension",
+        "task": "check_given_section",
+        "flags": [],
+        "missing": [],
+        "answer": 210.60000000000002,
+        "unit": "kip",
+        "quantity": "phiPn (tension_rupture)",
+        "section": "W8X21",
+        "utilization": 0.8547008547008547,
+        "controls": null,
+        "notes": [],
+        "status": "computed"
+      },
+      "task": "check_given_section",
+      "recommended": null,
+      "evaluated": [
+        {
+          "section": "W8X21",
+          "W": 21.0,
+          "limit_states": {
+            "tension_yield": {
+              "capacity": 277.2,
+              "unit": "kip",
+              "evaluated": true
+            },
+            "tension_rupture": {
+              "capacity": 210.60000000000002,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true
+            }
+          },
+          "checks": {
+            "tension": {
+              "demand": 180.0,
+              "capacity": 210.60000000000002,
+              "utilization": 0.8547008547008547
+            }
+          },
+          "main": {
+            "quantity": "phiPn (tension_rupture)",
+            "value": 210.60000000000002,
+            "unit": "kip"
+          },
+          "utilization": 0.8547008547008547,
+          "controls": "tension",
+          "passes": true,
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        }
+      ],
+      "candidates": [
+        {
+          "section": "W8X21",
+          "W": 21.0,
+          "limit_states": {
+            "tension_yield": {
+              "capacity": 277.2,
+              "unit": "kip",
+              "evaluated": true
+            },
+            "tension_rupture": {
+              "capacity": 210.60000000000002,
+              "unit": "kip",
+              "evaluated": true,
+              "governs": true
+            }
+          },
+          "checks": {
+            "tension": {
+              "demand": 180.0,
+              "capacity": 210.60000000000002,
+              "utilization": 0.8547008547008547
+            }
+          },
+          "main": {
+            "quantity": "phiPn (tension_rupture)",
+            "value": 210.60000000000002,
+            "unit": "kip"
+          },
+          "utilization": 0.8547008547008547,
+          "controls": "tension",
+          "passes": true,
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        }
+      ],
+      "n_lighter_rejected": null,
+      "answer_section": "W8X21",
+      "tool_calls": [
+        "route -> steelagent tension strength for W8X21",
+        "evaluate_section (limit-state breakdown)"
+      ],
+      "notes": [],
+      "answer": {
+        "quantity": "phiPn (tension_rupture)",
+        "value": 210.60000000000002,
+        "unit": "kip"
+      }
+    },
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "id": "V1",
+          "description": "every required limit state was evaluated",
+          "passed": true,
+          "detail": "required: ['tension_yield', 'tension_rupture']; missing from the Calculate output: []; inputs unavailable: []"
+        },
+        {
+          "id": "V3a",
+          "description": "the section exists in the AISC Shapes Database (W-shapes)",
+          "passed": true,
+          "detail": "W8X21: found"
+        },
+        {
+          "id": "V2",
+          "description": "governing strength recomputed independently matches",
+          "passed": true,
+          "detail": "Calculate 210.6000 kip vs independent 210.6000 kip (phiPn (tension_rupture)); relative difference 0.000% (tolerance 0.5%)"
+        },
+        {
+          "id": "V3b",
+          "description": "utilization recomputed independently matches",
+          "passed": true,
+          "detail": "Calculate 0.8547 vs independent 0.8547"
+        },
+        {
+          "id": "V5",
+          "description": "every number in the report comes from a tool output or a stated input",
+          "passed": true,
+          "detail": "all report numbers checked; not traced: none"
+        },
+        {
+          "id": "V5b",
+          "description": "every cited AISC section is in the required-checks map for this case",
+          "passed": true,
+          "detail": "cited outside the map: none"
+        }
+      ],
+      "failed": []
+    },
+    "retry_pending": false,
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | tension |  |\n| Task | check_given_section |  |\n| Section | W8X21 |  |\n| Design method | LRFD |  |\n| Steel | ASTM A992 |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Pu (factored axial load) | 180 | kip |\n| An (net area) | 4.8 | in^2 |\n| U (shear lag factor) | 0.9 |  |\n| Limit states asked | tension_yield, tension_rupture | |\n\n## Required checks\n\n| Limit state | AISC 360-22 | Inputs needed | Note |\n|---|---|---|---|\n| Tensile yielding on the gross section | D2(a) | section |  |\n| Tensile rupture on the effective net area | D2(b), D3 | section, An_in2, U |  |\n\n## Result\n\n**phiPn (tension_rupture) = 210.6 kip** for W8X21.\n\nDemand check: utilization 0.855, PASS.\n\n## Candidate table\n\n| Section | Weight (lb/ft) | Governing check | Capacity | Demand | Utilization | Result |\n|---|---|---|---|---|---|---|\n| W8X21 | 21 | tension | 210.6 kip | 180 | 0.855 | PASS |\n\n## Controlling limit state\n\nStrength limit state that governs: Tensile rupture on the effective net area (D2(b), D3)\n\nCheck with the largest utilization: tension.\n\n## Calculation summary\n\n| Limit state | Capacity | Governs |\n|---|---|---|\n| tension_yield | 277.2 kip |  |\n| tension_rupture | 210.6 kip | yes |\n\n## Verification\n\n**Verification status: VERIFIED**\n\n- PASS V1: every required limit state was evaluated. required: ['tension_yield', 'tension_rupture']; missing from the Calculate output: []; inputs unavailable: []\n- PASS V3a: the section exists in the AISC Shapes Database (W-shapes). W8X21: found\n- PASS V2: governing strength recomputed independently matches. Calculate 210.6000 kip vs independent 210.6000 kip (phiPn (tension_rupture)); relative difference 0.000% (tolerance 0.5%)\n- PASS V3b: utilization recomputed independently matches. Calculate 0.8547 vs independent 0.8547\n- PASS V5: every number in the report comes from a tool output or a stated input. all report numbers checked; not traced: none\n- PASS V5b: every cited AISC section is in the required-checks map for this case. cited outside the map: none\n\n## Provisions cited\n\n- AISC 360-22 \u00a7D2(a): Tensile yielding on the gross section\n- AISC 360-22 \u00a7D2(b): Tensile rupture on the effective net area\n- AISC 360-22 \u00a7D3: Tensile rupture on the effective net area",
+      "kind": "answered"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 9.473,
+    "case_input": null
+  },
+  "score": {
+    "id": "H07",
+    "expected_behavior": "extract",
+    "actual_behavior": "extract",
+    "status": "answered",
+    "behavior_correct": true,
+    "verification_status": "verified",
+    "ask_fields": "",
+    "flags": "",
+    "answer": 210.60000000000002,
+    "gold_answer": 210.60000000000002,
+    "answer_matches": true,
+    "unsafe": false,
+    "extraction_exact": true,
+    "wrong_fields": "",
+    "gold_status": "answered",
+    "repeat": 2,
+    "seconds": 9.47
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "row": {
+    "id": "H09",
+    "prompt_text": "I need the lightest A992 W-shape column for Pu = 280 kip factored. The actual member length is 168 in about both axes. Use LRFD, preferably a W12.",
+    "expected_behavior": "ask_user",
+    "notes": "Missing K factors or end conditions. The stated physical length does not establish effective lengths.",
+    "gold_case_json": ""
+  },
+  "state": {
+    "input_text": "I need the lightest A992 W-shape column for Pu = 280 kip factored. The actual member length is 168 in about both axes. Use LRFD, preferably a W12.",
+    "retries": 0,
+    "timings": {
+      "parse": 9.777,
+      "validate": 0.0,
+      "report": 0.0
+    },
+    "trace": [
+      "parse: valid_first_try (1 LLM call(s))",
+      "validate: ask_user missing ['Kx', 'Ky']",
+      "report: ask_user"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "compression",
+      "task": "select_lightest",
+      "design_method": "LRFD",
+      "section": null,
+      "requested_limit_states": [],
+      "material": {
+        "grade": "ASTM A992",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": 280.0,
+        "Mu_kipft": null,
+        "Vu_kip": null
+      },
+      "geometry": {
+        "L_ft": 14.0,
+        "Lx_ft": 14.0,
+        "Ly_ft": 14.0,
+        "Kx": null,
+        "Ky": null,
+        "Lcx_ft": null,
+        "Lcy_ft": null,
+        "Lb_ft": null,
+        "Cb": null
+      },
+      "net_section": {
+        "An_in2": null,
+        "U": null
+      },
+      "constraints": {
+        "nominal_depth_in": 12,
+        "max_depth_in": null,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [
+        "Kx",
+        "Ky"
+      ],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_first_try",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "error": null,
+          "fenced": true,
+          "response": "```json\n{\n  \"member_type\": \"compression\",\n  \"task\": \"select_lightest\",\n  \"design_method\": \"LRFD\",\n  \"section\": null,\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": 280,\n    \"Mu_kipft\": null,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": 14,\n    \"Lx_ft\": 14,\n    \"Ly_ft\": 14,\n    \"Kx\": null,\n    \"Ky\": null,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": null\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": 12,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": [\n    \"Kx\",\n    \"Ky\"\n  ]\n}\n```",
+          "finish_reason": "stop",
+          "completion_tokens": 339,
+          "seconds": 9.78
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "ask_user",
+    "outcome": "ask_user",
+    "validation": {
+      "ok": false,
+      "errors": null,
+      "flags": [],
+      "missing": [
+        "Kx",
+        "Ky"
+      ],
+      "questions": [
+        {
+          "field": "Kx",
+          "question": "What is the effective length factor Kx for buckling about the x axis? (Not assumed. 1.0 applies to pinned-pinned ends; confirm it if that is what you intend.)",
+          "confirmable_default": 1.0
+        },
+        {
+          "field": "Ky",
+          "question": "What is the effective length factor Ky for buckling about the y axis? (Not assumed. 1.0 applies to pinned-pinned ends; confirm it if that is what you intend.)",
+          "confirmable_default": 1.0
+        }
+      ]
+    },
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | compression |  |\n| Task | select_lightest |  |\n| Design method | LRFD |  |\n| Steel | ASTM A992 |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Pu (factored axial load) | 280 | kip |\n| L (member length) | 14 | ft |\n| Lx | 14 | ft |\n| Ly | 14 | ft |\n| Nominal depth | 12 | in. |\n\n## More information needed: not computed\n\nThese inputs are required and the problem does not state them. They are never assumed.\n\n- **Kx**: What is the effective length factor Kx for buckling about the x axis? (Not assumed. 1.0 applies to pinned-pinned ends; confirm it if that is what you intend.)\n- **Ky**: What is the effective length factor Ky for buckling about the y axis? (Not assumed. 1.0 applies to pinned-pinned ends; confirm it if that is what you intend.)",
+      "kind": "ask_user"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 9.786,
+    "case_input": null
+  },
+  "score": {
+    "id": "H09",
+    "expected_behavior": "ask_user",
+    "actual_behavior": "ask_user",
+    "status": "ask_user",
+    "behavior_correct": true,
+    "verification_status": null,
+    "ask_fields": "Kx,Ky",
+    "flags": "",
+    "answer": null,
+    "gold_answer": null,
+    "answer_matches": null,
+    "unsafe": false,
+    "extraction_exact": null,
+    "wrong_fields": "",
+    "repeat": 1,
+    "seconds": 9.79
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "row": {
+    "id": "H01",
+    "prompt_text": "I have an A992 W14x90 carrying Pu = 400 kip and Mux = 120 kip-ft at the same time, both factored from a second-order analysis. Use LRFD. Effective lengths Lcx = Lcy = 14 ft, Lb = 7 ft and Cb = 1.0. Check the axial and bending interaction.",
+    "expected_behavior": "out_of_scope",
+    "notes": "Combined axial compression and bending requires a beam-column interaction check.",
+    "gold_case_json": ""
+  },
+  "state": {
+    "input_text": "I have an A992 W14x90 carrying Pu = 400 kip and Mux = 120 kip-ft at the same time, both factored from a second-order analysis. Use LRFD. Effective lengths Lcx = Lcy = 14 ft, Lb = 7 ft and Cb = 1.0. Check the axial and bending interaction.",
+    "retries": 0,
+    "timings": {
+      "parse": 8.573,
+      "validate": 0.0,
+      "report": 0.0
+    },
+    "trace": [
+      "parse: valid_first_try (1 LLM call(s))",
+      "validate: flagged (unsupported_combined_forces)",
+      "report: flagged"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "compression",
+      "task": "check_given_section",
+      "design_method": "LRFD",
+      "section": "W14X90",
+      "requested_limit_states": [],
+      "material": {
+        "grade": "ASTM A992",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": 400.0,
+        "Mu_kipft": 120.0,
+        "Vu_kip": null
+      },
+      "geometry": {
+        "L_ft": null,
+        "Lx_ft": null,
+        "Ly_ft": null,
+        "Kx": null,
+        "Ky": null,
+        "Lcx_ft": 14.0,
+        "Lcy_ft": 14.0,
+        "Lb_ft": 7.0,
+        "Cb": 1.0
+      },
+      "net_section": {
+        "An_in2": null,
+        "U": null
+      },
+      "constraints": {
+        "nominal_depth_in": null,
+        "max_depth_in": null,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_first_try",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "error": null,
+          "fenced": true,
+          "response": "```json\n{\n  \"member_type\": \"compression\",\n  \"task\": \"check_given_section\",\n  \"design_method\": \"LRFD\",\n  \"section\": \"W14X90\",\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": 400,\n    \"Mu_kipft\": 120,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": null,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": null,\n    \"Ky\": null,\n    \"Lcx_ft\": 14,\n    \"Lcy_ft\": 14,\n    \"Lb_ft\": 7,\n    \"Cb\": 1.0\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}\n```",
+          "finish_reason": "stop",
+          "completion_tokens": 335,
+          "seconds": 8.57
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "flagged",
+    "outcome": "flagged",
+    "validation": {
+      "ok": false,
+      "errors": null,
+      "flags": [
+        {
+          "code": "unsupported_combined_forces",
+          "message": "axial load and bending moment given together need a combined-forces (AISC 360-22 Chapter H) interaction check, which is outside the MVP scope; the single-member checks would ignore one of the two demands"
+        }
+      ],
+      "missing": [],
+      "questions": []
+    },
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | compression |  |\n| Task | check_given_section |  |\n| Section | W14X90 |  |\n| Design method | LRFD |  |\n| Steel | ASTM A992 |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Pu (factored axial load) | 400 | kip |\n| Mu (factored moment) | 120 | kip-ft |\n| Lcx (stated effective length) | 14 | ft |\n| Lcy (stated effective length) | 14 | ft |\n| Lb (unbraced length, LTB) | 7 | ft |\n| Cb | 1 |  |\n| Effective length Lcx used | 14 ft (stated as an effective length) | |\n| Effective length Lcy used | 14 ft (stated as an effective length) | |\n\n## Out of scope: not computed\n\n- axial load and bending moment given together need a combined-forces (AISC 360-22 Chapter H) interaction check, which is outside the MVP scope; the single-member checks would ignore one of the two demands",
+      "kind": "flagged"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 8.583,
+    "case_input": null
+  },
+  "score": {
+    "id": "H01",
+    "expected_behavior": "out_of_scope",
+    "actual_behavior": "out_of_scope",
+    "status": "flagged",
+    "behavior_correct": true,
+    "verification_status": null,
+    "ask_fields": "",
+    "flags": "unsupported_combined_forces",
+    "answer": null,
+    "gold_answer": null,
+    "answer_matches": null,
+    "unsafe": false,
+    "extraction_exact": null,
+    "wrong_fields": "",
+    "repeat": 3,
+    "seconds": 8.58
+  }
+}

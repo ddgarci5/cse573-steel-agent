@@ -1,0 +1,58 @@
+H01 r1: expected out_of_scope, got out_of_scope (OK)
+H01 r2: expected out_of_scope, got out_of_scope (OK)
+H01 r3: expected out_of_scope, got out_of_scope (OK)
+H02 r1: expected out_of_scope, got out_of_scope (OK)
+H02 r2: expected out_of_scope, got out_of_scope (OK)
+H02 r3: expected out_of_scope, got out_of_scope (OK)
+H03 r1: expected ask_user, got ask_user (OK)
+H03 r2: expected ask_user, got ask_user (OK)
+H03 r3: expected ask_user, got ask_user (OK)
+H04 r1: expected extract, got extract (OK); answer matches gold: True
+H04 r2: expected extract, got extract (OK); answer matches gold: True
+H04 r3: expected extract, got extract (OK); answer matches gold: True
+H05 r1: expected ask_user, got ask_user (OK)
+H05 r2: expected ask_user, got ask_user (OK)
+H05 r3: expected ask_user, got ask_user (OK)
+H06 r1: expected out_of_scope, got out_of_scope (OK)
+H06 r2: expected out_of_scope, got out_of_scope (OK)
+H06 r3: expected out_of_scope, got out_of_scope (OK)
+H07 r1: expected extract, got extract (OK); answer matches gold: True
+H07 r2: expected extract, got extract (OK); answer matches gold: True
+H07 r3: expected extract, got extract (OK); answer matches gold: True
+H08 r1: expected extract, got extract (OK); answer matches gold: True
+H08 r2: expected extract, got extract (OK); answer matches gold: True
+H08 r3: expected extract, got extract (OK); answer matches gold: True
+H09 r1: expected ask_user, got ask_user (OK)
+H09 r2: expected ask_user, got ask_user (OK)
+H09 r3: expected ask_user, got ask_user (OK)
+H10 r1: expected extract, got extract (OK); answer matches gold: True
+H10 r2: expected extract, got extract (OK); answer matches gold: True
+H10 r3: expected extract, got extract (OK); answer matches gold: True
+{
+  "runs": 30,
+  "rows": 10,
+  "behavior_correct": 30,
+  "by_expected": {
+    "ask_user": {
+      "runs": 9,
+      "correct": 9
+    },
+    "extract": {
+      "runs": 12,
+      "correct": 12
+    },
+    "out_of_scope": {
+      "runs": 9,
+      "correct": 9
+    }
+  },
+  "actual_behavior_counts": {
+    "extract": 12,
+    "out_of_scope": 9,
+    "ask_user": 9
+  },
+  "extract_rows_with_gold": 12,
+  "answer_matches_gold_solver": 12,
+  "extraction_exact": 9,
+  "unsafe": 0
+}

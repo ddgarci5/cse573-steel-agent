@@ -1,0 +1,135 @@
+{
+  "row": {
+    "id": "H06",
+    "prompt_text": "Check an HSS8x8x3/8 column using LRFD. A500 Grade C, Fy = 50 ksi, Pu = 140 kip factored. Length is 12 ft about both axes and Kx = Ky = 1.0. Will it work?",
+    "expected_behavior": "out_of_scope",
+    "notes": "HSS section and A500 material are outside the rolled W-shape/A992 pilot.",
+    "gold_case_json": ""
+  },
+  "state": {
+    "input_text": "Check an HSS8x8x3/8 column using LRFD. A500 Grade C, Fy = 50 ksi, Pu = 140 kip factored. Length is 12 ft about both axes and Kx = Ky = 1.0. Will it work?",
+    "retries": 0,
+    "timings": {
+      "parse": 20.348,
+      "validate": 0.0,
+      "report": 0.0
+    },
+    "trace": [
+      "parse: valid_after_retry (2 LLM call(s))",
+      "validate: flagged (unsupported_material, unsupported_shape_type)",
+      "report: flagged"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "compression",
+      "task": "check_given_section",
+      "design_method": "LRFD",
+      "section": "HSS8X8X3/8",
+      "requested_limit_states": [],
+      "material": {
+        "grade": "ASTM A500 Grade C",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": 140.0,
+        "Mu_kipft": null,
+        "Vu_kip": null
+      },
+      "geometry": {
+        "L_ft": 12.0,
+        "Lx_ft": null,
+        "Ly_ft": null,
+        "Kx": 1.0,
+        "Ky": 1.0,
+        "Lcx_ft": null,
+        "Lcy_ft": null,
+        "Lb_ft": null,
+        "Cb": null
+      },
+      "net_section": {
+        "An_in2": null,
+        "U": null
+      },
+      "constraints": {
+        "nominal_depth_in": null,
+        "max_depth_in": null,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_after_retry",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": false,
+          "error": "- material.Fu_ksi: Input should be a valid number",
+          "fenced": false,
+          "response": "{\n  \"member_type\": \"compression\",\n  \"task\": \"check_given_section\",\n  \"design_method\": \"LRFD\",\n  \"section\": \"HSS8X8X3/8\",\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A500 Grade C\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": null,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": 140,\n    \"Mu_kipft\": null,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": 12,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": 1.0,\n    \"Ky\": 1.0,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": null\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}",
+          "finish_reason": "stop",
+          "completion_tokens": 314,
+          "seconds": 11.83
+        },
+        {
+          "attempt": 2,
+          "valid": true,
+          "error": null,
+          "fenced": false,
+          "response": "{\n  \"member_type\": \"compression\",\n  \"task\": \"check_given_section\",\n  \"design_method\": \"LRFD\",\n  \"section\": \"HSS8X8X3/8\",\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A500 Grade C\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": 140,\n    \"Mu_kipft\": null,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": 12,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": 1.0,\n    \"Ky\": 1.0,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": null\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}",
+          "finish_reason": "stop",
+          "completion_tokens": 316,
+          "seconds": 8.51
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "flagged",
+    "outcome": "flagged",
+    "validation": {
+      "ok": false,
+      "errors": null,
+      "flags": [
+        {
+          "code": "unsupported_material",
+          "message": "material ASTM A500 Grade C (Fy=50.0, Fu=65.0, E=29000.0) is outside the MVP scope (ASTM A992 only)"
+        },
+        {
+          "code": "unsupported_shape_type",
+          "message": "section 'HSS8X8X3/8' is not a rolled W-shape; HSS, pipes, angles, channels, tees and built-up shapes are outside the MVP scope (W-shapes only)"
+        }
+      ],
+      "missing": [],
+      "questions": []
+    },
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | compression |  |\n| Task | check_given_section |  |\n| Section | HSS8X8X3/8 |  |\n| Design method | LRFD |  |\n| Steel | ASTM A500 Grade C |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Pu (factored axial load) | 140 | kip |\n| L (member length) | 12 | ft |\n| Kx | 1 |  |\n| Ky | 1 |  |\n| Effective length Lcx used | Kx x Lx = 1 x 12 = 12 ft (computed in code) | |\n| Effective length Lcy used | Ky x Ly = 1 x 12 = 12 ft (computed in code) | |\n\n## Out of scope: not computed\n\n- material ASTM A500 Grade C (Fy=50.0, Fu=65.0, E=29000.0) is outside the MVP scope (ASTM A992 only)\n- section 'HSS8X8X3/8' is not a rolled W-shape; HSS, pipes, angles, channels, tees and built-up shapes are outside the MVP scope (W-shapes only)",
+      "kind": "flagged"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 20.358,
+    "case_input": null
+  },
+  "score": {
+    "id": "H06",
+    "expected_behavior": "out_of_scope",
+    "actual_behavior": "out_of_scope",
+    "status": "flagged",
+    "behavior_correct": true,
+    "verification_status": null,
+    "ask_fields": "",
+    "flags": "unsupported_material,unsupported_shape_type",
+    "answer": null,
+    "gold_answer": null,
+    "answer_matches": null,
+    "unsafe": false,
+    "extraction_exact": null,
+    "wrong_fields": "",
+    "repeat": 2,
+    "seconds": 20.36
+  }
+}

@@ -234,7 +234,7 @@ st.caption("ANSI/AISC 360-22, LRFD, ASTM A992 W-shapes. The language model only 
 
 with st.sidebar:
     mode = st.radio("Mode", ["Live (calls ASU Voyager)", "Replay saved run (no network)"])
-    model = st.selectbox("Model", MODELS, index=0)
+    model = st.selectbox("Model", MODELS, index=MODELS.index("gemma4-31b-it"))   # default: gemma4-31b-it (faster for the live demo)
     use_summary = st.checkbox("Add a 2-sentence LLM summary (numbers verified)", value=False)
     st.caption(f"git {git_hash() or 'n/a'}")
 

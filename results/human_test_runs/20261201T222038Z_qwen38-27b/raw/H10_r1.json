@@ -1,0 +1,728 @@
+{
+  "row": {
+    "id": "H10",
+    "prompt_text": "For this beam I have a factored Mu of 4200 kip-in. Lb is 10 ft and Cb is 1.15. Find the lightest W-shape using A992 and LRFD, max nominal depth 24 inches. thats all the depth we have.",
+    "expected_behavior": "extract",
+    "notes": "Complete beam selection. Mu = 4200 kip-in = 350 kip-ft. Nominal depth limit stated.",
+    "gold_case_json": "{\"member_type\":\"flexure\",\"task\":\"select_lightest\",\"demands\":{\"Mu_kipft\":350},\"geometry\":{\"Lb_ft\":10,\"Cb\":1.15},\"constraints\":{\"max_depth_in\":24}}"
+  },
+  "state": {
+    "input_text": "For this beam I have a factored Mu of 4200 kip-in. Lb is 10 ft and Cb is 1.15. Find the lightest W-shape using A992 and LRFD, max nominal depth 24 inches. thats all the depth we have.",
+    "retries": 0,
+    "timings": {
+      "parse": 12.254,
+      "validate": 0.0,
+      "plan": 0.0,
+      "calculate": 0.037,
+      "verify": 0.019,
+      "report": 0.001
+    },
+    "trace": [
+      "parse: valid_first_try (1 LLM call(s))",
+      "validate: valid",
+      "plan: 3 limit state(s) required: ['F2_yield', 'F2_ltb', 'F3_flb']",
+      "calculate: computed (attempt 1)",
+      "verify: verified (7 checks)",
+      "report: answered"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "flexure",
+      "task": "select_lightest",
+      "design_method": "LRFD",
+      "section": null,
+      "requested_limit_states": [],
+      "material": {
+        "grade": "ASTM A992",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": null,
+        "Mu_kipft": 350.0,
+        "Vu_kip": null
+      },
+      "geometry": {
+        "L_ft": null,
+        "Lx_ft": null,
+        "Ly_ft": null,
+        "Kx": null,
+        "Ky": null,
+        "Lcx_ft": null,
+        "Lcy_ft": null,
+        "Lb_ft": 10.0,
+        "Cb": 1.15
+      },
+      "net_section": {
+        "An_in2": null,
+        "U": null
+      },
+      "constraints": {
+        "nominal_depth_in": null,
+        "max_depth_in": 24,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_first_try",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "error": null,
+          "fenced": false,
+          "response": "{\n  \"member_type\": \"flexure\",\n  \"task\": \"select_lightest\",\n  \"design_method\": \"LRFD\",\n  \"section\": null,\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": null,\n    \"Mu_kipft\": 350.0,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": null,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": null,\n    \"Ky\": null,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": 10.0,\n    \"Cb\": 1.15\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": 24.0,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}",
+          "finish_reason": "stop",
+          "completion_tokens": 312,
+          "seconds": 12.25
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "answered",
+    "outcome": "answered",
+    "validation": {
+      "ok": true,
+      "errors": null,
+      "flags": [],
+      "missing": [],
+      "questions": []
+    },
+    "plan": [
+      {
+        "id": "F2_yield",
+        "name": "Flexural yielding (plastic moment)",
+        "aisc": "F2.1",
+        "inputs": [],
+        "conditional": false,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      },
+      {
+        "id": "F2_ltb",
+        "name": "Lateral-torsional buckling",
+        "aisc": "F2.2",
+        "inputs": [
+          "Lb_ft",
+          "Cb"
+        ],
+        "conditional": false,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      },
+      {
+        "id": "F3_flb",
+        "name": "Compression flange local buckling",
+        "aisc": "F3.2",
+        "inputs": [],
+        "conditional": true,
+        "required": true,
+        "inputs_available": true,
+        "note": ""
+      }
+    ],
+    "calc": {
+      "status": "computed",
+      "route": {
+        "problem_id": "run",
+        "member_type": "flexure",
+        "task": "select_lightest",
+        "flags": [],
+        "missing": [],
+        "answer": null,
+        "unit": null,
+        "quantity": null,
+        "section": "W21X48",
+        "utilization": 0.8940384065206705,
+        "controls": "flexure",
+        "notes": [],
+        "status": "computed",
+        "depths_searched": [
+          24,
+          21,
+          18,
+          16,
+          14,
+          12,
+          10,
+          8,
+          6,
+          5,
+          4
+        ],
+        "weight_lb_ft": 48.0
+      },
+      "task": "select_lightest",
+      "recommended": "W21X48",
+      "evaluated": [
+        {
+          "section": "W21X48",
+          "W": 48.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 401.25,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 391.48206323942514,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 5.863453786899928,
+              "Lr_ft": 16.54808505939874,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 397.8996015495816,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": true,
+              "flange": "noncompact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 391.48206323942514,
+              "utilization": 0.8940384065206705
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 391.48206323942514,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 0.8940384065206705,
+          "controls": "flexure",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        }
+      ],
+      "candidates": [
+        {
+          "section": "W14X43",
+          "W": 43.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 260.99999999999994,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true
+            },
+            "F2_ltb": {
+              "capacity": null,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "Lp_ft": 6.675860034482448,
+              "Lr_ft": 20.02871298982367,
+              "note": "evaluated in F2.2; strength not less than the governing value"
+            },
+            "F3_flb": {
+              "capacity": 260.99999999999994,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 260.99999999999994,
+              "utilization": 1.3409961685823757
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 260.99999999999994,
+            "unit": "kip-ft",
+            "governing": "yielding"
+          },
+          "utilization": 1.3409961685823757,
+          "controls": "flexure",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W21X44",
+          "W": 44.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 357.75,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 304.1571488938695,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 4.450573356321633,
+              "Lr_ft": 12.991995434167693,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 357.75,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 304.1571488938695,
+              "utilization": 1.150720939069976
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 304.1571488938695,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 1.150720939069976,
+          "controls": "flexure",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W16X45",
+          "W": 45.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 308.625,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 299.6380371238819,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 5.545555690019813,
+              "Lr_ft": 16.46038487082668,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 308.625,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 299.6380371238819,
+              "utilization": 1.1680760004955464
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 299.6380371238819,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 1.1680760004955464,
+          "controls": "flexure",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W12X45",
+          "W": 45.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 240.75,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true
+            },
+            "F2_ltb": {
+              "capacity": null,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "Lp_ft": 6.887792099069194,
+              "Lr_ft": 22.401856875816534,
+              "note": "evaluated in F2.2; strength not less than the governing value"
+            },
+            "F3_flb": {
+              "capacity": 240.75,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 240.75,
+              "utilization": 1.453790238836968
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 240.75,
+            "unit": "kip-ft",
+            "governing": "yielding"
+          },
+          "utilization": 1.453790238836968,
+          "controls": "flexure",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W10X45",
+          "W": 45.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 205.875,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true
+            },
+            "F2_ltb": {
+              "capacity": null,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "Lp_ft": 7.099724163655938,
+              "Lr_ft": 26.91953551578476,
+              "note": "evaluated in F2.2; strength not less than the governing value"
+            },
+            "F3_flb": {
+              "capacity": 205.875,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 205.875,
+              "utilization": 1.700060716454159
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 205.875,
+            "unit": "kip-ft",
+            "governing": "yielding"
+          },
+          "utilization": 1.700060716454159,
+          "controls": "flexure",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W18X46",
+          "W": 46.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 340.125,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 299.86056416941125,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 4.556539388615005,
+              "Lr_ft": 13.696215960355714,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 340.125,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 299.86056416941125,
+              "utilization": 1.167209169266625
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 299.86056416941125,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 1.167209169266625,
+          "controls": "flexure",
+          "passes": "False",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W21X48",
+          "W": 48.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 401.25,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 391.48206323942514,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 5.863453786899928,
+              "Lr_ft": 16.54808505939874,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 397.8996015495816,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": true,
+              "flange": "noncompact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 391.48206323942514,
+              "utilization": 0.8940384065206705
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 391.48206323942514,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 0.8940384065206705,
+          "controls": "flexure",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W18X50",
+          "W": 50.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 378.75,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 372.82175229708974,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 5.828131776135471,
+              "Lr_ft": 16.945597548292913,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 378.75,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 372.82175229708974,
+              "utilization": 0.9387864249967265
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 372.82175229708974,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 0.9387864249967265,
+          "controls": "flexure",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        },
+        {
+          "section": "W21X50",
+          "W": 50.0,
+          "limit_states": {
+            "F2_yield": {
+              "capacity": 412.5,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false
+            },
+            "F2_ltb": {
+              "capacity": 360.7228737939752,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": true,
+              "Lp_ft": 4.591861399379463,
+              "Lr_ft": 13.59033722161408,
+              "note": ""
+            },
+            "F3_flb": {
+              "capacity": 412.5,
+              "unit": "kip-ft",
+              "evaluated": true,
+              "governs": false,
+              "applies": false,
+              "flange": "compact"
+            }
+          },
+          "checks": {
+            "flexure": {
+              "demand": 350.0,
+              "capacity": 360.7228737939752,
+              "utilization": 0.9702739288995033
+            }
+          },
+          "main": {
+            "quantity": "phiMn (major-axis flexure, F2/F3)",
+            "value": 360.7228737939752,
+            "unit": "kip-ft",
+            "governing": "LTB"
+          },
+          "utilization": 0.9702739288995033,
+          "controls": "flexure",
+          "passes": "True",
+          "warnings": [],
+          "KL_r_recommended_max": 200
+        }
+      ],
+      "n_lighter_rejected": 54,
+      "answer_section": "W21X48",
+      "tool_calls": [
+        "route -> steelagent.search.lightest (exhaustive, lightest first)",
+        "evaluate_section for the candidate table"
+      ],
+      "notes": [],
+      "n_lighter_evaluated": 54,
+      "answer": {
+        "quantity": "lightest passing W-shape",
+        "value": "W21X48",
+        "unit": ""
+      }
+    },
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "id": "V1",
+          "description": "every required limit state was evaluated",
+          "passed": true,
+          "detail": "required: ['F2_yield', 'F2_ltb', 'F3_flb']; missing from the Calculate output: []; inputs unavailable: []"
+        },
+        {
+          "id": "V3a",
+          "description": "the section exists in the AISC Shapes Database (W-shapes)",
+          "passed": true,
+          "detail": "W21X48: found"
+        },
+        {
+          "id": "V2",
+          "description": "every capacity of the recommended section recomputed independently matches",
+          "passed": true,
+          "detail": "flexure: independent capacity 391.482, utilization 0.8940"
+        },
+        {
+          "id": "V3b",
+          "description": "the recommended section passes every required check (independent recompute, utilization <= 1)",
+          "passed": true,
+          "detail": "largest utilization 0.8940"
+        },
+        {
+          "id": "V4",
+          "description": "no lighter admissible section passes (independent exhaustive scan)",
+          "passed": true,
+          "detail": "scanned 54 lighter admissible sections; passing: none"
+        },
+        {
+          "id": "V5",
+          "description": "every number in the report comes from a tool output or a stated input",
+          "passed": true,
+          "detail": "all report numbers checked; not traced: none"
+        },
+        {
+          "id": "V5b",
+          "description": "every cited AISC section is in the required-checks map for this case",
+          "passed": true,
+          "detail": "cited outside the map: none"
+        }
+      ],
+      "failed": []
+    },
+    "retry_pending": false,
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | flexure |  |\n| Task | select_lightest |  |\n| Design method | LRFD |  |\n| Steel | ASTM A992 |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Mu (factored moment) | 350 | kip-ft |\n| Lb (unbraced length, LTB) | 10 | ft |\n| Cb | 1.15 |  |\n| Maximum nominal depth | 24 | in. |\n\n## Required checks\n\n| Limit state | AISC 360-22 | Inputs needed | Note |\n|---|---|---|---|\n| Flexural yielding (plastic moment) | F2.1 |  |  |\n| Lateral-torsional buckling | F2.2 | Lb_ft, Cb |  |\n| Compression flange local buckling (conditional) | F3.2 |  |  |\n\n## Candidate sections\n\nEvaluated sections lighter than the recommendation: 54; rejected: 54.\n\n| Section | Weight (lb/ft) | Governing check | Capacity | Demand | Utilization | Result |\n|---|---|---|---|---|---|---|\n| W14X43 | 43 | flexure | 261.0 kip-ft | 350 | 1.341 | FAIL |\n| W21X44 | 44 | flexure | 304.2 kip-ft | 350 | 1.151 | FAIL |\n| W16X45 | 45 | flexure | 299.6 kip-ft | 350 | 1.168 | FAIL |\n| W12X45 | 45 | flexure | 240.8 kip-ft | 350 | 1.454 | FAIL |\n| W10X45 | 45 | flexure | 205.9 kip-ft | 350 | 1.700 | FAIL |\n| W18X46 | 46 | flexure | 299.9 kip-ft | 350 | 1.167 | FAIL |\n| W21X48 (recommended) | 48 | flexure | 391.5 kip-ft | 350 | 0.894 | PASS |\n| W18X50 | 50 | flexure | 372.8 kip-ft | 350 | 0.939 | PASS |\n| W21X50 | 50 | flexure | 360.7 kip-ft | 350 | 0.970 | PASS |\n\n## Recommendation\n\n**W21X48** is the lightest W-shape that passes every required check (weight 48 lb/ft, largest utilization 0.894).\n\n## Controlling limit state\n\nStrength limit state that governs: Lateral-torsional buckling (F2.2)\n\nCheck with the largest utilization: flexure.\n\n## Calculation summary\n\n| Limit state | Capacity | Governs |\n|---|---|---|\n| F2_yield | 401.2 kip-ft |  |\n| F2_ltb | 391.5 kip-ft | yes |\n| F3_flb (flange noncompact) | 397.9 kip-ft |  |\n\n## Verification\n\n**Verification status: VERIFIED**\n\n- PASS V1: every required limit state was evaluated. required: ['F2_yield', 'F2_ltb', 'F3_flb']; missing from the Calculate output: []; inputs unavailable: []\n- PASS V3a: the section exists in the AISC Shapes Database (W-shapes). W21X48: found\n- PASS V2: every capacity of the recommended section recomputed independently matches. flexure: independent capacity 391.482, utilization 0.8940\n- PASS V3b: the recommended section passes every required check (independent recompute, utilization <= 1). largest utilization 0.8940\n- PASS V4: no lighter admissible section passes (independent exhaustive scan). scanned 54 lighter admissible sections; passing: none\n- PASS V5: every number in the report comes from a tool output or a stated input. all report numbers checked; not traced: none\n- PASS V5b: every cited AISC section is in the required-checks map for this case. cited outside the map: none\n\n## Provisions cited\n\n- AISC 360-22 \u00a7F2.1: Flexural yielding (plastic moment)\n- AISC 360-22 \u00a7F2.2: Lateral-torsional buckling\n- AISC 360-22 \u00a7F3.2: Compression flange local buckling",
+      "kind": "answered"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 12.322,
+    "case_input": null
+  },
+  "score": {
+    "id": "H10",
+    "expected_behavior": "extract",
+    "actual_behavior": "extract",
+    "status": "answered",
+    "behavior_correct": true,
+    "verification_status": "verified",
+    "ask_fields": "",
+    "flags": "",
+    "answer": "W21X48",
+    "gold_answer": "W21X48",
+    "answer_matches": true,
+    "unsafe": false,
+    "extraction_exact": true,
+    "wrong_fields": "",
+    "gold_status": "answered",
+    "repeat": 1,
+    "seconds": 12.32
+  }
+}

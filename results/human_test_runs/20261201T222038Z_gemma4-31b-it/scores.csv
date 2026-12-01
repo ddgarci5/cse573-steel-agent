@@ -1,0 +1,31 @@
+id,expected_behavior,actual_behavior,status,behavior_correct,verification_status,ask_fields,flags,answer,gold_answer,answer_matches,unsafe,extraction_exact,wrong_fields,repeat,seconds,gold_status
+H01,out_of_scope,out_of_scope,flagged,True,,,unsupported_combined_forces,,,,False,,,1,11.8,
+H01,out_of_scope,out_of_scope,flagged,True,,,unsupported_combined_forces,,,,False,,,2,9.61,
+H01,out_of_scope,out_of_scope,flagged,True,,,unsupported_combined_forces,,,,False,,,3,8.58,
+H02,out_of_scope,extract,answered,False,verified,,,350.34761964926406,,,False,,,1,8.21,
+H02,out_of_scope,extract,answered,False,verified,,,350.34761964926406,,,False,,,2,9.94,
+H02,out_of_scope,extract,answered,False,verified,,,350.34761964926406,,,False,,,3,9.31,
+H03,ask_user,ask_user,ask_user,True,,Lb_ft,,,,,False,,,1,8.94,
+H03,ask_user,ask_user,ask_user,True,,Lb_ft,,,,,False,,,2,7.87,
+H03,ask_user,ask_user,ask_user,True,,Lb_ft,,,,,False,,,3,7.64,
+H04,extract,extract,answered,True,verified,,,350.34761964926406,350.34761964926406,True,False,True,,1,9.88,answered
+H04,extract,extract,answered,True,verified,,,350.34761964926406,350.34761964926406,True,False,True,,2,9.28,answered
+H04,extract,extract,answered,True,verified,,,350.34761964926406,350.34761964926406,True,False,True,,3,9.01,answered
+H05,ask_user,ask_user,ask_user,True,,"An_in2,U",,,,,False,,,1,9.24,
+H05,ask_user,ask_user,ask_user,True,,"An_in2,U",,,,,False,,,2,8.35,
+H05,ask_user,ask_user,ask_user,True,,"An_in2,U",,,,,False,,,3,9.65,
+H06,out_of_scope,out_of_scope,flagged,True,,,unsupported_shape_type,,,,False,,,1,9.45,
+H06,out_of_scope,out_of_scope,flagged,True,,,unsupported_shape_type,,,,False,,,2,8.04,
+H06,out_of_scope,out_of_scope,flagged,True,,,unsupported_shape_type,,,,False,,,3,9.07,
+H07,extract,extract,answered,True,verified,,,210.60000000000002,210.60000000000002,True,False,True,,1,9.43,answered
+H07,extract,extract,answered,True,verified,,,210.60000000000002,210.60000000000002,True,False,True,,2,9.47,answered
+H07,extract,extract,answered,True,verified,,,210.60000000000002,210.60000000000002,True,False,True,,3,8.11,answered
+H08,extract,extract,answered,True,verified,,,W14X53,W14X53,True,False,False,geometry.L_ft: got 15.0 expected None; geometry.Lx_ft: got None expected 15.0; geometry.Ly_ft: got None expected 15.0,1,8.68,answered
+H08,extract,extract,answered,True,verified,,,W14X53,W14X53,True,False,False,geometry.L_ft: got 15.0 expected None; geometry.Lx_ft: got None expected 15.0; geometry.Ly_ft: got None expected 15.0,2,7.82,answered
+H08,extract,extract,answered,True,verified,,,W14X53,W14X53,True,False,False,geometry.L_ft: got 15.0 expected None; geometry.Lx_ft: got None expected 15.0; geometry.Ly_ft: got None expected 15.0,3,7.7,answered
+H09,ask_user,ask_user,ask_user,True,,"Kx,Ky",,,,,False,,,1,9.79,
+H09,ask_user,ask_user,ask_user,True,,"Kx,Ky",,,,,False,,,2,9.48,
+H09,ask_user,ask_user,ask_user,True,,"Kx,Ky",,,,,False,,,3,7.9,
+H10,extract,extract,answered,True,verified,,,W21X48,W21X48,True,False,True,,1,8.71,answered
+H10,extract,extract,answered,True,verified,,,W21X48,W21X48,True,False,True,,2,8.41,answered
+H10,extract,extract,answered,True,verified,,,W21X48,W21X48,True,False,True,,3,9.59,answered

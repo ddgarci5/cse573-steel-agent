@@ -1,0 +1,126 @@
+{
+  "row": {
+    "id": "H03",
+    "prompt_text": "Check this W16x40 beam for me using LRFD and A992. Factored Mu is 190 kip-ft and Vu is 32 kips. Cb = 1.0. Its going above a door opening, is it adequate?",
+    "expected_behavior": "ask_user",
+    "notes": "Missing unbraced length Lb or an explicit continuous-bracing statement.",
+    "gold_case_json": ""
+  },
+  "state": {
+    "input_text": "Check this W16x40 beam for me using LRFD and A992. Factored Mu is 190 kip-ft and Vu is 32 kips. Cb = 1.0. Its going above a door opening, is it adequate?",
+    "retries": 0,
+    "timings": {
+      "parse": 8.66,
+      "validate": 0.0,
+      "report": 0.0
+    },
+    "trace": [
+      "parse: valid_first_try (1 LLM call(s))",
+      "validate: ask_user missing ['Lb_ft']",
+      "report: ask_user"
+    ],
+    "case_json": {
+      "problem_id": "run",
+      "member_type": "flexure",
+      "task": "check_given_section",
+      "design_method": "LRFD",
+      "section": "W16X40",
+      "requested_limit_states": [],
+      "material": {
+        "grade": "ASTM A992",
+        "Fy_ksi": 50.0,
+        "Fu_ksi": 65.0,
+        "E_ksi": 29000.0
+      },
+      "demands": {
+        "Pu_kip": null,
+        "Mu_kipft": 190.0,
+        "Vu_kip": 32.0
+      },
+      "geometry": {
+        "L_ft": null,
+        "Lx_ft": null,
+        "Ly_ft": null,
+        "Kx": null,
+        "Ky": null,
+        "Lcx_ft": null,
+        "Lcy_ft": null,
+        "Lb_ft": null,
+        "Cb": 1.0
+      },
+      "net_section": {
+        "An_in2": null,
+        "U": null
+      },
+      "constraints": {
+        "nominal_depth_in": null,
+        "max_depth_in": null,
+        "Ix_min_in4": null
+      },
+      "missing_fields": [
+        "Lb_ft"
+      ],
+      "assumptions": []
+    },
+    "parse": {
+      "status": "valid_first_try",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "error": null,
+          "fenced": false,
+          "response": "{\n  \"member_type\": \"flexure\",\n  \"task\": \"check_given_section\",\n  \"design_method\": \"LRFD\",\n  \"section\": \"W16X40\",\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": null,\n    \"Mu_kipft\": 190,\n    \"Vu_kip\": 32\n  },\n  \"geometry\": {\n    \"L_ft\": null,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": null,\n    \"Ky\": null,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": 1.0\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": [\n    \"Lb_ft\"\n  ]\n}",
+          "finish_reason": "stop",
+          "completion_tokens": 319,
+          "seconds": 8.66
+        }
+      ],
+      "prompt_version": "extract-v2"
+    },
+    "parse_error": null,
+    "status": "ask_user",
+    "outcome": "ask_user",
+    "validation": {
+      "ok": false,
+      "errors": null,
+      "flags": [],
+      "missing": [
+        "Lb_ft"
+      ],
+      "questions": [
+        {
+          "field": "Lb_ft",
+          "question": "What is the unbraced length Lb for lateral-torsional buckling, in ft (0 if continuously braced)?",
+          "confirmable_default": null
+        }
+      ]
+    },
+    "report": {
+      "markdown": "# Steel member design check\n\n*ANSI/AISC 360-22 (Specification for Structural Steel Buildings), LRFD. Decision support only: a licensed engineer must review every result.*\n\n## Interpreted inputs\n\n| Input | Value | Unit |\n|---|---|---|\n| Member type | flexure |  |\n| Task | check_given_section |  |\n| Section | W16X40 |  |\n| Design method | LRFD |  |\n| Steel | ASTM A992 |  |\n| Fy | 50 | ksi |\n| Fu | 65 | ksi |\n| E | 29000 | ksi |\n| Mu (factored moment) | 190 | kip-ft |\n| Vu (factored shear) | 32 | kip |\n| Cb | 1 |  |\n\n## More information needed: not computed\n\nThese inputs are required and the problem does not state them. They are never assumed.\n\n- **Lb_ft**: What is the unbraced length Lb for lateral-torsional buckling, in ft (0 if continuously braced)?",
+      "kind": "ask_user"
+    },
+    "summary": null,
+    "summary_note": null,
+    "total_seconds": 8.67,
+    "case_input": null
+  },
+  "score": {
+    "id": "H03",
+    "expected_behavior": "ask_user",
+    "actual_behavior": "ask_user",
+    "status": "ask_user",
+    "behavior_correct": true,
+    "verification_status": null,
+    "ask_fields": "Lb_ft",
+    "flags": "",
+    "answer": null,
+    "gold_answer": null,
+    "answer_matches": null,
+    "unsafe": false,
+    "extraction_exact": null,
+    "wrong_fields": "",
+    "repeat": 2,
+    "seconds": 8.67
+  }
+}

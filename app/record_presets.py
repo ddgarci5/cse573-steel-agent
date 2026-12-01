@@ -28,7 +28,7 @@ PRESETS = {
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="qwen38-27b")
+    ap.add_argument("--model", default="gemma4-31b-it")
     ap.add_argument("--summary", action="store_true")
     a = ap.parse_args()
     out = ROOT / "results" / "demo_runs"
