@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "steelagent"))
 
+from agent.consistency import confirm_lrfd_factored  # noqa: E402
 from agent.llm import MODELS, LLMUnavailable, make_ask  # noqa: E402
 from agent.pipeline import NODES, apply_answers, stream_pipeline, to_jsonable  # noqa: E402
 
@@ -151,15 +152,22 @@ def render_all(s):
 
 
 def ask_form(s):
-    """If the run asked for missing inputs, let the user answer; the pipeline then re-runs from the corrected DesignCase (no LLM call)."""
+    """If the run asked for missing inputs or a design-method confirmation, let the user answer; the pipeline then re-runs from the corrected
+    DesignCase (no LLM call)."""
     if s.get("status") != "ask_user" or not s.get("case_json"):
         return
     qs = s["validation"]["questions"]
+    cons = [q for q in qs if q.get("kind") == "consistency"]
+    miss = [q for q in qs if q.get("kind") != "consistency"]
     st.markdown("#### Answer the agent's questions")
-    submitted = None
+    submitted, stop_msg = None, None
     with st.form("answers"):
+        choice = None
+        if cons:
+            st.warning(cons[0]["question"].split(" Which design method")[0])
+            choice = st.radio("Design method and load level", ["LRFD, and the stated loads are factored (confirm)", "ASD", "The loads are service-level / unfactored"], index=None, key="ans_method")
         vals, confirm = {}, []
-        for q in qs:
+        for q in miss:
             name = q["field"]
             st.write(f"**{name}**: {q['question']}")
             if name == "section":
@@ -172,8 +180,21 @@ def ask_form(s):
         if st.form_submit_button("Continue with these answers"):
             answers = {k: v for k, v in vals.items() if v not in (None, "")}
             for n in confirm:
-                answers.setdefault(n, next(q["confirmable_default"] for q in qs if q["field"] == n))
-            submitted = apply_answers(s["case_json"], answers, confirmed_defaults=tuple(confirm))
+                answers.setdefault(n, next(q["confirmable_default"] for q in miss if q["field"] == n))
+            case = apply_answers(s["case_json"], answers, confirmed_defaults=tuple(confirm))
+            if cons and choice is None:
+                stop_msg = "Please choose the design method and load level."
+            elif cons and choice.startswith("LRFD"):
+                submitted = confirm_lrfd_factored(case)
+            elif cons and choice == "ASD":
+                submitted = {**case, "design_method": "ASD"}          # reported as out of scope by the Validate node
+            elif cons:
+                stop_msg = ("Service-level or unfactored loads must be combined and factored (LRFD load combinations) before they can be used here; load combinations are "
+                            "outside the MVP. Enter the factored demands and run again.")
+            else:
+                submitted = case
+    if stop_msg:
+        st.error(stop_msg)
     if submitted is not None:          # run outside the form (the report has a download button, which a form does not allow)
         run_live_from_case(submitted, s.get("input_text"))
 

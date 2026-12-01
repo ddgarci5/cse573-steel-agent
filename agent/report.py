@@ -107,8 +107,16 @@ def build_report(state):
         L += ["## Out of scope: not computed", ""] + [f"- {f['message']}" for f in state["validation"]["flags"]]
         return {"markdown": "\n".join(L), "kind": status}
     if status == "ask_user":
-        L += ["## More information needed: not computed", "", "These inputs are required and the problem does not state them. They are never assumed.", ""]
-        L += [f"- **{q['field']}**: {q['question']}" for q in state["validation"]["questions"]]
+        qs = state["validation"]["questions"]
+        miss = [q for q in qs if q.get("kind") != "consistency"]
+        cons = [q for q in qs if q.get("kind") == "consistency"]
+        L += ["## More information needed: not computed", ""]
+        if cons:
+            L += ["**The problem text and the interpreted case disagree about the design method or the load level.** Nothing was computed. Please confirm:", ""]
+            L += [f"- **{q['field']}**: {q['question']}" for q in cons] + [""]
+        if miss:
+            L += ["These inputs are required and the problem does not state them. They are never assumed.", ""]
+            L += [f"- **{q['field']}**: {q['question']}" for q in miss]
         return {"markdown": "\n".join(L), "kind": status}
 
     plan, calc, ver = state["plan"], state["calc"], state.get("verification")

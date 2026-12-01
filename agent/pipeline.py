@@ -22,6 +22,7 @@ from pydantic import ValidationError
 from agent import extract as X
 from agent.calc import calculate
 from agent.checks import CONFIRMABLE_DEFAULTS, plan_checks, question_for
+from agent import consistency
 from agent.design_case import DesignCase, format_validation_error
 from agent.report import add_summary, build_report, summary_messages
 from agent.verify import check_report_numbers, check_summary_numbers, verify_calculation, verify_report
@@ -101,10 +102,18 @@ def make_nodes(ask=None, prompt_version="v2", use_summary=False):
                       trace=["validate: schema/range validation failed; nothing computed"])
         flags, missing = case.flags(), case.effective_missing_fields()
         questions = [{"field": n, "question": question_for(n), "confirmable_default": CONFIRMABLE_DEFAULTS.get(n)} for n in missing]
-        status = "flagged" if flags else ("ask_user" if missing else "valid")
+        # source-text consistency: the ORIGINAL text must not say ASD / service-level / unfactored while the case says LRFD with factored demands
+        conflict, cues = (False, [])
+        if not flags and state.get("input_text"):
+            conflict, cues = consistency.needs_confirmation(state["input_text"], case.design_method, case.assumptions)
+            if conflict:
+                questions += consistency.questions_for(cues)
+        status = "flagged" if flags else ("ask_user" if (missing or conflict) else "valid")
         return _t(state, "validate", t0, status=status, outcome=None if status == "valid" else status,
-                  validation={"ok": status == "valid", "errors": None, "flags": flags, "missing": missing, "questions": questions},
-                  trace=[f"validate: {status}" + (f" ({', '.join(f['code'] for f in flags)})" if flags else "") + (f" missing {missing}" if missing and not flags else "")])
+                  validation={"ok": status == "valid", "errors": None, "flags": flags, "missing": missing, "questions": questions,
+                              "consistency": {"conflict": conflict, "cues": cues}},
+                  trace=[f"validate: {status}" + (f" ({', '.join(f['code'] for f in flags)})" if flags else "") + (f" missing {missing}" if missing and not flags else "")
+                         + (f" CONSISTENCY: text has {sorted({c['match'] for c in cues})} but the case says {case.design_method} with factored demands" if conflict else "")])
 
     def plan(state):
         t0 = time.time()
