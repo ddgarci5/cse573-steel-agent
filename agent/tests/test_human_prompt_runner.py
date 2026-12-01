@@ -22,10 +22,10 @@ def write(tmp, rows):
     return p
 
 
-def test_the_shipped_csv_is_header_only_and_has_the_four_columns():
+def test_the_shipped_csv_has_the_columns_and_valid_rows():
     rows, errs = H.read_rows(H.CSV_PATH)
-    assert rows == [] and errs == []
-    assert H.CSV_PATH.read_text(encoding="utf-8-sig").strip().split(",")[:4] == ["id", "prompt_text", "expected_behavior", "notes"]
+    assert errs == [] and list(rows[0].keys()) == ["id", "prompt_text", "expected_behavior", "notes", "gold_case_json"]
+    assert all(r["expected_behavior"] in ("extract", "ask_user", "out_of_scope") for r in rows)
 
 
 def test_read_rows_validates_behavior_ids_and_gold(tmp_path):

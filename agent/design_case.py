@@ -238,6 +238,8 @@ class DesignCase(_Strict):
         out = []
         if self.required_inputs() is None:
             out.append({"code": "unsupported_combination", "message": f"{self.member_type} with {self.task} is outside the MVP scope"})
+        if self.demands.Pu_kip is not None and self.demands.Mu_kipft is not None and self.member_type in ("compression", "flexure", "tension"):
+            out.append({"code": "unsupported_combined_forces", "message": "axial load and bending moment given together need a combined-forces (AISC 360-22 Chapter H) interaction check, which is outside the MVP scope; the single-member checks would ignore one of the two demands"})
         if self.design_method != "LRFD":
             out.append({"code": "unsupported_design_method", "message": f"{self.design_method} is outside the MVP scope (LRFD only)"})
         m = self.material

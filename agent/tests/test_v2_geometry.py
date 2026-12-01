@@ -87,3 +87,15 @@ def test_non_w_shape_is_flagged_as_unsupported_shape_type_and_not_computed():
     c = DesignCase.model_validate({"member_type": "compression", "task": "check_given_section", "section": "HSS8x8x1/4",
                                    "geometry": {"Lcx_ft": 12, "Lcy_ft": 12}})
     assert [f["code"] for f in c.flags()] == ["unsupported_shape_type"] and route(c)["status"] == "flagged_not_computed"
+
+
+def test_axial_load_and_moment_together_is_flagged_as_combined_forces_and_not_computed():
+    case = {"member_type": "compression", "task": "check_given_section", "section": "W14X90", "demands": {"Pu_kip": 400, "Mu_kipft": 120}, "geometry": {"Lcx_ft": 14, "Lcy_ft": 14}}
+    c = DesignCase.model_validate(case)
+    assert [f["code"] for f in c.flags()] == ["unsupported_combined_forces"] and route(c)["status"] == "flagged_not_computed"
+    from agent.pipeline import run_pipeline
+    st = run_pipeline(case_input=case)
+    assert st["status"] == "flagged" and "calc" not in st and "Chapter H" in st["report"]["markdown"]
+    # one demand at a time is still fine
+    only = {**case, "demands": {"Pu_kip": 400}}
+    assert DesignCase.model_validate(only).flags() == []
