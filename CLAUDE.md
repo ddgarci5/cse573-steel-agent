@@ -105,6 +105,14 @@ All 13 problems agree with `references/design-examples/P901-23W.pdf` (dated Aug 
 ### 5g. Repository and tooling state
 Public GitHub repository, `main` only (plus the tag `presentation-2026-11-16`); generic author identity; 34 solver tests (`cd steelagent && python -m pytest`) and 71 agent tests (`cd agent && python -m pytest`) pass; the pre-push audit is `python eval/pre_push_audit.py`.
 
+### 5h. Pre-demo build, 2026-12-01 (details and every count: `results/SESSION_SUMMARY.md`)
+- **DesignCase v2** (`agent/design_case.py`): `L_ft`, `Lx_ft`, `Ly_ft`, `Kx`, `Ky` added; `effective_lengths()` computes Lc = K x L in code; K is never defaulted (pinned ends in the text, or a user-confirmed default recorded in `assumptions`). Ranges: L 1 to 100 ft, K 0.5 to 2.1, Lb 0 or 1 to 100 ft, positive loads and areas; out of range is a validation error, never clipped. Non-W sections raise the flag `unsupported_shape_type`. Prompt `extract-v2` (v1 stays frozen).
+- **Slice v2** (`results/first_slice_v2_20261201T211350Z/`): 39 of 39 exact DesignCases for both models (v1: qwen 39, gemma 36); gemma's 3 v1 misses (E.1A) did not recur; the v2 prompt also rewrote the missing-field wording, so the change is a prompt effect, not only the schema.
+- **Pipeline** (`agent/pipeline.py`, LangGraph 1.2.25): parse, validate, plan (`agent/checks.py`), calculate (`agent/calc.py`, steelagent only), verify (`agent/verify.py`, independent re-implementation of D2/E3/E7/F2/F3/G2.1; checks completeness, recompute, existence and pass, optimality by exhaustive scan, report-number trace), report (`agent/report.py`, template; optional LLM summary kept only if its numbers are in the report). Up to 2 verify retries, then abstain.
+- **Full-pipeline evaluation** (`results/pipeline_eval_20261201T212845Z/`, 13 problems x 3 repeats x 2 models, templated texts): 39 of 39 correct and verified for each model, 0 unsafe, 0 abstentions, 0 asks. Failure modes (retry, abstain, ask, flag) are exercised by unit tests with fault injection and by the demo presets, not by these 78 runs.
+- **Demo**: `.venv/Scripts/python.exe -m streamlit run app/streamlit_app.py`; Replay mode uses `results/demo_runs/`. **Error analysis**: `results/error_analysis.md`. **Human prompts**: `datasets/D_instructions/human_test/dylan_prompts.csv` (empty, for the student) scored by `eval/run_human_prompts.py`.
+- Tests: 34 solver, 111 agent. Open: gold-case review, errata, human items, provision index (RAG), LoRA, E7 extra check, System B extras.
+
 ## 6. Data sets (keep their roles separate)
 
 | Set | Contents | Role |

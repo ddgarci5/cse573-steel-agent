@@ -1,6 +1,6 @@
 {
-  "saved_utc": "2026-12-01T21:25:05.166734+00:00",
-  "git_hash": "c61a783",
+  "saved_utc": "2026-12-01T21:42:59.903344+00:00",
+  "git_hash": "4034d2c",
   "model": "qwen38-27b",
   "problem_text": "Check an HSS8x8x1/4 column, 12 ft long, pinned at both ends. What is its LRFD axial compressive strength?",
   "label": "preset_4_out_of_scope_HSS",
@@ -8,7 +8,7 @@
     "input_text": "Check an HSS8x8x1/4 column, 12 ft long, pinned at both ends. What is its LRFD axial compressive strength?",
     "retries": 0,
     "timings": {
-      "parse": 23.506,
+      "parse": 14.587,
       "validate": 0.0,
       "report": 0.0
     },
@@ -69,7 +69,7 @@
           "response": "{\n  \"member_type\": \"compression\",\n  \"task\": \"check_given_section\",\n  \"design_method\": \"LRFD\",\n  \"section\": \"HSS8X8X1/4\",\n  \"requested_limit_states\": [],\n  \"material\": {\n    \"grade\": \"ASTM A992\",\n    \"Fy_ksi\": 50,\n    \"Fu_ksi\": 65,\n    \"E_ksi\": 29000\n  },\n  \"demands\": {\n    \"Pu_kip\": null,\n    \"Mu_kipft\": null,\n    \"Vu_kip\": null\n  },\n  \"geometry\": {\n    \"L_ft\": 12,\n    \"Lx_ft\": null,\n    \"Ly_ft\": null,\n    \"Kx\": 1.0,\n    \"Ky\": 1.0,\n    \"Lcx_ft\": null,\n    \"Lcy_ft\": null,\n    \"Lb_ft\": null,\n    \"Cb\": null\n  },\n  \"net_section\": {\n    \"An_in2\": null,\n    \"U\": null\n  },\n  \"constraints\": {\n    \"nominal_depth_in\": null,\n    \"max_depth_in\": null,\n    \"Ix_min_in4\": null\n  },\n  \"missing_fields\": []\n}",
           "finish_reason": "stop",
           "completion_tokens": 311,
-          "seconds": 23.51
+          "seconds": 14.59
         }
       ],
       "prompt_version": "extract-v2"
@@ -95,7 +95,7 @@
     },
     "summary": null,
     "summary_note": null,
-    "total_seconds": 23.552,
+    "total_seconds": 14.62,
     "model": "qwen38-27b",
     "case_input": null
   }

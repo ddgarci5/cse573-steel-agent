@@ -4,7 +4,7 @@ Every number in the report body is formatted here from the DesignCase, the code-
 Verify output; agent.verify.check_report_numbers re-reads the finished text and confirms each number traces to one of them. An optional two-sentence
 plain-language summary from the LLM is appended only if every number in it already appears in the report body (agent.verify.check_summary_numbers).
 """
-from agent.checks import SOURCE, citations, question_for
+from agent.checks import LIMIT_STATES, SOURCE, citations, question_for
 
 FIELD_LABELS = [
     ("member_type", "Member type", ""), ("task", "Task", ""), ("section", "Section", ""), ("design_method", "Design method", ""),
@@ -125,7 +125,7 @@ def build_report(state):
         if calc["recommended"]:
             ev = calc["evaluated"][0]
             L += ["## Recommendation", "", f"**{calc['recommended']}** is the lightest W-shape that passes every required check "
-                  f"(weight {ev['W']:g} lb/ft, largest utilization {ev['utilization']:.3f}).", "", f"Controlling check: {ev['controls']}.", ""]
+                  f"(weight {ev['W']:g} lb/ft, largest utilization {ev['utilization']:.3f}).", ""]
         else:
             L += ["## Recommendation", "", "**No W-shape in the allowed set passes every required check.** No section is recommended.", ""]
             ev = None
@@ -138,7 +138,9 @@ def build_report(state):
         L += ["## Candidate table", "", candidate_table(calc, case), ""]
     if ev is not None:
         gov = [k for k, v in ev["limit_states"].items() if v.get("governs")]
-        L += ["## Controlling limit state", "", ", ".join(gov) if gov else "n/a", "", "## Calculation summary", "", limit_state_table(ev), ""]
+        names = [f"{LIMIT_STATES[k]['name']} ({LIMIT_STATES[k]['aisc']})" for k in gov]
+        L += ["## Controlling limit state", "", "Strength limit state that governs: " + (", ".join(names) if names else "n/a"),
+              "", f"Check with the largest utilization: {ev['controls']}." if ev["controls"] else "", "", "## Calculation summary", "", limit_state_table(ev), ""]
         for w in ev["warnings"]:
             L += [f"**Warning:** {w}", ""]
     L += ["## Verification", "", verification_block(ver, state.get("retries", 0)), ""]

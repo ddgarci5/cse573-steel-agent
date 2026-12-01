@@ -177,3 +177,15 @@ def test_answering_length_and_k_for_a_declared_effective_length():
     assert run_pipeline(case_input=half)["validation"]["missing"] == ["Ky"]
     full = apply_answers(half, {"Ky": 1.0})
     assert run_pipeline(case_input=full)["status"] == "answered"
+
+
+def test_slenderness_warning_traces_and_does_not_abstain():
+    st = run_pipeline(case_input={"member_type": "compression", "task": "check_given_section", "section": "W8X21", "geometry": {"L_ft": 30, "Kx": 2, "Ky": 2}})
+    assert st["status"] == "answered" and "exceeds 200" in st["report"]["markdown"]
+
+
+def test_no_section_passes_is_a_verified_outcome_with_no_recommendation():
+    st = run_pipeline(case_input={"member_type": "compression", "task": "select_lightest", "demands": {"Pu_kip": 9000},
+                                  "geometry": {"Lx_ft": 30, "Ly_ft": 30, "Kx": 1, "Ky": 1}, "constraints": {"nominal_depth_in": 8}})
+    assert st["outcome"] == "no_section_passes" and st["calc"]["recommended"] is None and st["verification"]["status"] == "verified"
+    assert "No W-shape in the allowed set passes" in st["report"]["markdown"]

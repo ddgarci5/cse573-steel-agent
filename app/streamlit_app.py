@@ -138,8 +138,8 @@ def show_node(node, s, container=None, timings=None):
 
 
 def render_all(s):
-    status = s.get("status")
-    colors = {"answered": "green", "ask_user": "orange", "flagged": "orange", "abstained": "red", "invalid_input": "red"}
+    status = s.get("outcome") or s.get("status")
+    colors = {"answered": "green", "ask_user": "orange", "flagged": "orange", "abstained": "red", "invalid_input": "red", "no_section_passes": "orange"}
     st.markdown(f"### Outcome: :{colors.get(status, 'gray')}[{status}]")
     for node in NODES:
         show_node(node, s)
@@ -192,7 +192,7 @@ def stream_into_ui(gen):
     acc = {"timings": {}, "trace": []}
     final = None
     holder = st.container()
-    with st.status("Running the pipeline...", expanded=True) as status:
+    with st.status("Running: Parse (one LLM call, about 10 to 40 s) ...", expanded=True) as status:
         for node, upd in gen:
             if node == "__final__":
                 final = upd

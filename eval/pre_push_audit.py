@@ -28,6 +28,7 @@ ALLOWED_OVERLAP = {
     "american institute of steel construction",    # the publisher's name (page footer in the PDFs; we name AISC in the README)
     "aisc steel construction manual",              # the Manual's title (we cite it by name)
     "yielding and lateral-torsional buckling",     # generic limit-state phrase in a one-line description in human_test/source_inventory.md
+    "compression flange local buckling",           # reviewed 2026-12-01: generic limit-state name (textbook terminology) used as a label in agent/checks.py and the reports built from it
 }
 
 

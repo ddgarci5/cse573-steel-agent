@@ -96,7 +96,7 @@ def evaluate_section(case, label):
     util = max((c["utilization"] for c in checks.values()), default=None)
     controls = max(checks, key=lambda k: checks[k]["utilization"]) if checks else None
     return {"section": label, "W": float(s["W"]), "limit_states": ls, "checks": checks, "main": main, "utilization": util, "controls": controls,
-            "passes": (util <= 1.0) if util is not None else None, "warnings": warnings}
+            "passes": (util <= 1.0) if util is not None else None, "warnings": warnings, "KL_r_recommended_max": 200}   # numeric so the warning text traces
 
 
 def calculate(case, plan):
