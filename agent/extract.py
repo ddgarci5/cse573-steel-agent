@@ -53,9 +53,9 @@ Field meanings:
 PROMPT_SHA256 = hashlib.sha256(PROMPT.encode("utf-8")).hexdigest()
 
 
-def build_messages(problem_text):
+def build_messages(problem_text, version="v1"):
     """First-attempt chat messages: the frozen instructions followed by the problem statement."""
-    return [{"role": "user", "content": PROMPT + problem_text.strip()}]
+    return [{"role": "user", "content": PROMPTS[version][1] + problem_text.strip()}]
 
 
 def retry_messages(messages, first_response, error_text):
@@ -94,13 +94,13 @@ def validate_response(text, problem_id):
         return {"case": None, "error": format_validation_error(e), "fenced": fenced, "raw_object": obj}
 
 
-def extract(problem_text, problem_id, ask):
+def extract(problem_text, problem_id, ask, version="v1"):
     """Run extraction with at most one retry.
 
     ask(messages) -> dict with at least {"response": str}; extra keys (usage, finish reason, ...) are logged as they are.
     Returns {"status": "valid_first_try" | "valid_after_retry" | "invalid", "case": DesignCase|None, "attempts": [log dicts]}.
     """
-    messages = build_messages(problem_text)
+    messages = build_messages(problem_text, version)
     attempts = []
     resp = ask(messages)
     v = validate_response(resp["response"], problem_id)
@@ -112,3 +112,47 @@ def extract(problem_text, problem_id, ask):
     v2 = validate_response(resp2["response"], problem_id)
     attempts.append({"attempt": 2, "messages": messages2, "reply": resp2, "valid": v2["case"] is not None, "error": v2["error"], "fenced": v2["fenced"]})
     return {"status": "valid_after_retry" if v2["case"] is not None else "invalid", "case": v2["case"], "attempts": attempts}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# extract-v2 (DesignCase v2: L, Lx, Ly, Kx, Ky; the code computes Lc = K x L). v1 above is untouched so the saved v1 results stay reproducible.
+# Frozen before the v2 runs; sha256 written to every run's meta.json.
+PROMPT_VERSION_V2 = "extract-v2"
+
+PROMPT_V2 = """You convert a structural steel design problem into a JSON object called a DesignCase.
+Output ONLY that one JSON object. No prose, no code fences, no working, no calculated values, no capacities, no answer to the problem.
+
+This tool uses ANSI/AISC 360-22, LRFD, ASTM A992 steel and U.S. customary units. Convert every number to the unit in its field name
+(lengths in ft, forces in kips, moments in kip-ft, areas in in^2, Ix in in^4, stresses in ksi). Copy numbers exactly as the problem states them.
+Use null for anything the problem does not state. Never invent, assume or default a value, and never compute one. Never multiply K by a length: the software does that.
+
+JSON template (these are the only allowed keys):
+{
+  "member_type": "tension" | "compression" | "flexure" | "shear",
+  "task": "check_given_section" | "select_lightest",
+  "design_method": "LRFD",
+  "section": null,
+  "requested_limit_states": [],
+  "material": {"grade": "ASTM A992", "Fy_ksi": 50, "Fu_ksi": 65, "E_ksi": 29000},
+  "demands": {"Pu_kip": null, "Mu_kipft": null, "Vu_kip": null},
+  "geometry": {"L_ft": null, "Lx_ft": null, "Ly_ft": null, "Kx": null, "Ky": null, "Lcx_ft": null, "Lcy_ft": null, "Lb_ft": null, "Cb": null},
+  "net_section": {"An_in2": null, "U": null},
+  "constraints": {"nominal_depth_in": null, "max_depth_in": null, "Ix_min_in4": null},
+  "missing_fields": []
+}
+
+Field meanings:
+- task: "check_given_section" if the problem asks for the strength of a stated section; "select_lightest" if it asks for the lightest W-shape.
+- section: the W-shape label as an upper-case string such as "W14X90"; null when no section is given. For a shape that is not a rolled W-shape (HSS, pipe, angle, channel), still copy its label.
+- requested_limit_states: tension members only. ["tension_yield"] if the question asks about yielding on the gross section, ["tension_rupture"] if it asks about rupture on the effective net area, both strings if it asks about both. Use [] for every other member type, and when no limit state is named.
+- demands: factored (required) loads Pu, Mu, Vu.
+- geometry, compression members: Lx_ft and Ly_ft are the unbraced lengths about the x and y axes; L_ft is a single column length when the problem gives only one length for both axes; Kx and Ky are the effective length factors (one stated K applies to both axes: copy it into Kx and Ky). Use Lcx_ft and Lcy_ft ONLY when the problem gives an effective length (K x L) directly; then leave Lx_ft, Ly_ft and K null.
+- K rule: if the problem says the ends are pinned (pinned-pinned, simply supported column), set Kx = Ky = 1.0. If it states no K, gives no effective length and does not say the ends are pinned, leave K null and list it in missing_fields. Never assume a K.
+- geometry, beams: Lb_ft is the unbraced length for lateral-torsional buckling (0 if the beam is continuously braced); Cb is the moment-gradient factor.
+- net_section: An_in2 is the net area and U the shear lag factor.
+- constraints: nominal_depth_in is an exact nominal depth (14 for "W14"); max_depth_in is an upper limit on nominal depth ("no more than 18 in." gives 18); Ix_min_in4 is a minimum moment of inertia required for deflection.
+- missing_fields: list the names of inputs that the requested check needs but the problem does not state. Needed inputs: tension check = section, plus An_in2 and U unless only yielding is asked; compression check = section and, for each axis, either the effective length or both its length and K; flexure check = section, Lb_ft, and Cb unless Lb_ft is 0; shear check = section; compression selection = Pu_kip and, for each axis, either the effective length or both its length and K; flexure selection = Mu_kipft, Lb_ft, and Cb unless Lb_ft is 0. For an axis (x or y) of a compression member: if nothing is stated about its length or K, list "Lcx_ft" (or "Lcy_ft"); if its length is stated but K is not, list "Kx" (or "Ky"); if K is stated but its length is not, list "Lx_ft" (or "Ly_ft"). Allowed names: section, Pu_kip, Mu_kipft, Vu_kip, Lcx_ft, Lcy_ft, Lx_ft, Ly_ft, Kx, Ky, Lb_ft, Cb, An_in2, U. Use [] when nothing needed is missing.
+
+"""
+PROMPT_SHA256_V2 = hashlib.sha256(PROMPT_V2.encode("utf-8")).hexdigest()
+PROMPTS = {"v1": (PROMPT_VERSION, PROMPT), "v2": (PROMPT_VERSION_V2, PROMPT_V2)}

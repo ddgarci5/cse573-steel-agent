@@ -34,7 +34,7 @@ from agent.design_case import DesignCase, format_validation_error  # noqa: E402
 D_DIR = ROOT / "datasets" / "D_instructions" / "human_test"
 SOURCE_TYPES = ("aisc_given_rewritten", "peer_written", "student_written")
 BEHAVIORS = ("extract", "ask_user", "out_of_scope")
-FLAG_CODES = ("unsupported_combination", "unsupported_design_method", "unsupported_material", "section_not_in_database", "An_exceeds_Ag", "other")
+FLAG_CODES = ("unsupported_combination", "unsupported_design_method", "unsupported_material", "unsupported_shape_type", "section_not_in_database", "An_exceeds_Ag", "other")
 TAGS = ("units_mixed", "abbreviation", "missing_assumption", "ambiguous_phrasing", "K_and_L_given", "load_in_other_units", "extra_irrelevant_info",
         "typo", "implicit_value", "multiple_questions", "non_A992", "non_W_shape", "needs_load_combination", "other")
 DATASET_C_IDS = {"D.1-yield", "D.1-rupture", "E.1C", "E.1D", "F.1-1B", "F.1-2B", "F.1-3B", "F.3B", "G.1B", "E.1A", "F.1-1A", "F.4", "F.3A"}

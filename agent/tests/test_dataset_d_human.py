@@ -74,7 +74,7 @@ def test_ask_user_row_must_list_exactly_the_missing_inputs():
 
 
 def test_out_of_scope_rows():
-    ok = row(item_id="H006", expected_behavior="out_of_scope", expected_flag="section_not_in_database", section="HSS6X6X1/4", Lcx_ft="10", Lcy_ft="10",
+    ok = row(item_id="H006", expected_behavior="out_of_scope", expected_flag="unsupported_shape_type", section="HSS6X6X1/4", Lcx_ft="10", Lcy_ft="10",
              problem_text="HSS6x6x1/4 column, 10 ft both ways, how much can it carry?", tags="non_W_shape")
     assert build(ok)[1] == []
     assert any("expected_flag" in e for e in build(row(item_id="H007", expected_behavior="out_of_scope", expected_flag="unsupported_material"))[1])

@@ -24,7 +24,7 @@ instructions). (5) `missing_fields` is empty for all 13.
 | `requested_limit_states` | tension_yield |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -44,7 +44,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `net_section.U` | 0.908 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Lb_ft, geometry.Cb, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Lb_ft, geometry.Cb, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -64,7 +64,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Lcy_ft` | 30.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -84,7 +84,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Lcy_ft` | 15.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -104,7 +104,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Cb` | 1.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -124,7 +124,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Cb` | 1.01 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -144,7 +144,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Cb` | 1.3 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -164,7 +164,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Cb` | 1.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -182,7 +182,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `requested_limit_states` | [] |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -204,7 +204,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `constraints.nominal_depth_in` | 14 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Mu_kipft, demands.Vu_kip, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Mu_kipft, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lb_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -226,7 +226,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `constraints.Ix_min_in4` | 746.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in.
+Null (not stated): demands.Pu_kip, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -247,7 +247,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `constraints.Ix_min_in4` | 1260.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in.
+Null (not stated): demands.Pu_kip, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 
@@ -267,7 +267,7 @@ Reviewer: [ ] correct  [ ] needs change: ________
 | `geometry.Lb_ft` | 0.0 |
 | `missing_fields` | [] |
 
-Null (not stated): demands.Pu_kip, demands.Vu_kip, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
+Null (not stated): demands.Pu_kip, demands.Vu_kip, geometry.L_ft, geometry.Lx_ft, geometry.Ly_ft, geometry.Kx, geometry.Ky, geometry.Lcx_ft, geometry.Lcy_ft, geometry.Cb, net_section.An_in2, net_section.U, constraints.nominal_depth_in, constraints.max_depth_in, constraints.Ix_min_in4.
 
 Material: ASTM A992 (Fy 50, Fu 65, E 29000 ksi); method LRFD.
 

@@ -28,7 +28,7 @@ def test_nonexistent_section_is_flagged_not_corrected():
     c = case(section="W14X133")          # no such shape: must stay as written and be flagged
     assert c.section == "W14X133"
     assert [f["code"] for f in c.flags()] == ["section_not_in_database"]
-    assert [f["code"] for f in case(section="HSS6X6X1/4").flags()] == ["section_not_in_database"]
+    assert [f["code"] for f in case(section="HSS6X6X1/4").flags()] == ["unsupported_shape_type"]
 
 
 @pytest.mark.parametrize("patch", [

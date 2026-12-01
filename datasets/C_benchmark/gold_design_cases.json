@@ -32,6 +32,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": null,
@@ -46,7 +51,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -75,6 +81,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": null,
@@ -89,7 +100,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -116,6 +128,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": 30.0,
           "Lcy_ft": 30.0,
           "Lb_ft": null,
@@ -130,7 +147,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -157,6 +175,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": 30.0,
           "Lcy_ft": 15.0,
           "Lb_ft": null,
@@ -171,7 +194,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -198,6 +222,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 0.0,
@@ -212,7 +241,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -239,6 +269,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 11.666666666666666,
@@ -253,7 +288,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -280,6 +316,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 17.5,
@@ -294,7 +335,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -321,6 +363,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 0.0,
@@ -335,7 +382,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -362,6 +410,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": null,
@@ -376,7 +429,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -403,6 +457,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": 30.0,
           "Lcy_ft": 30.0,
           "Lb_ft": null,
@@ -417,7 +476,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -444,6 +504,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 0.0,
@@ -458,7 +523,8 @@
           "max_depth_in": 18,
           "Ix_min_in4": 746.0
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -485,6 +551,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 0.0,
@@ -499,7 +570,8 @@
           "max_depth_in": null,
           "Ix_min_in4": 1260.0
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     },
     {
@@ -526,6 +598,11 @@
           "Vu_kip": null
         },
         "geometry": {
+          "L_ft": null,
+          "Lx_ft": null,
+          "Ly_ft": null,
+          "Kx": null,
+          "Ky": null,
           "Lcx_ft": null,
           "Lcy_ft": null,
           "Lb_ft": 0.0,
@@ -540,7 +617,8 @@
           "max_depth_in": null,
           "Ix_min_in4": null
         },
-        "missing_fields": []
+        "missing_fields": [],
+        "assumptions": []
       }
     }
   ]

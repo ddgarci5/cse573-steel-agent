@@ -34,6 +34,7 @@ def _nominal_depths_up_to(max_depth):
 
 def _select(case: DesignCase):
     d, g, c = case.demands, case.geometry, case.constraints
+    lc = case.effective_lengths()
     if c.nominal_depth_in is not None:
         depths = [c.nominal_depth_in]                      # an exact nominal depth wins if a maximum is also given
     elif c.max_depth_in is not None:
@@ -41,7 +42,7 @@ def _select(case: DesignCase):
     else:
         depths = [None]
     if case.member_type == "compression":
-        member, demands, geom, Ix_min = "compression", {"Pu": d.Pu_kip}, {"Lcx_ft": g.Lcx_ft, "Lcy_ft": g.Lcy_ft}, None
+        member, demands, geom, Ix_min = "compression", {"Pu": d.Pu_kip}, {"Lcx_ft": lc["Lcx_ft"], "Lcy_ft": lc["Lcy_ft"]}, None
     else:  # flexure
         member = "flexure"
         demands = {"Mu": d.Mu_kipft, **({"Vu": d.Vu_kip} if d.Vu_kip is not None else {})}
@@ -83,7 +84,8 @@ def route(case: DesignCase) -> dict:
         answer, unit, qty, cap = chosen[key], "kip", f"phiPn ({key})", chosen[key]
         dem = d.Pu_kip
     elif case.member_type == "compression":
-        r = compression_strength(s, g.Lcx_ft, g.Lcy_ft)
+        lc = case.effective_lengths()
+        r = compression_strength(s, lc["Lcx_ft"], lc["Lcy_ft"])
         answer, unit, qty, cap, dem = r["phiPn"], "kip", "phiPn (compression, E3/E7)", r["phiPn"], d.Pu_kip
     elif case.member_type == "flexure":
         r = flexure_strength(s, g.Lb_ft, g.Cb if g.Cb is not None else 1.0)   # Cb is null here only when Lb = 0 (LTB cannot reduce Mn)

@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "20261201T211354Z",
+  "git_hash": "c61a78392284b7b74b9c1fcaa2fa2af4c06253aa",
+  "git_tree_dirty": true,
+  "model": "gemma4-31b-it",
+  "repeats": 3,
+  "n_problems": 13,
+  "prompt_version": "extract-v2",
+  "prompt_sha256": "b4842f3556c3a2f3671e5aefc532aed291d14d330fe768c1d09354bde9641dd1",
+  "scorer_sha256": "33aaa284f9a7d4a3c5a9dff3837b01f1920acdaa63be98413e1fe94451a95f57",
+  "base_scorer_sha256": "cc06b06bdda4407618585f156734b9d30d5dee05fb03644cd91d9c5543e6b8ae",
+  "design_case_sha256": "35ed6dd0ccc66c527bc73e14c0c8dcb342cafd3043c29a13aef702d872e1cdb2",
+  "extract_sha256": "dee333119cd6532e4d2e571b27c4d57569e0a675233b7e7fd2443eb6c48dd63c",
+  "route_sha256": "b939cbe25fa6c73fbac926adc0dfeffd4885bfb1b9724284189680d81deed81e",
+  "gold_sha256": "1d0d59b0b52d3239a74a7a48ef3e7385e5402487bb5545c6a93ba527202db75e",
+  "max_retries": 1,
+  "tools": null,
+  "retrieval": null,
+  "backend": "voyager",
+  "endpoint_host": "openai.rc.asu.edu",
+  "extra_request_fields": {},
+  "options": {
+    "temperature": 0,
+    "seed": 573,
+    "max_tokens": 1000
+  },
+  "thinking_request": "no flag sent (model default)"
+}
